@@ -1,6 +1,6 @@
 /* Boot, routing and search */
 (function (A) {
-  const views = ['explore', 'country', 'compare', 'rankings', 'history', 'future', 'insights', 'sources'];
+  const views = ['explore', 'country', 'compare', 'rankings', 'history', 'future', 'analysis', 'insights', 'sources'];
   const rendered = {};
   const bar = document.getElementById('loadbar'), msg = document.getElementById('loadmsg');
 
@@ -30,6 +30,7 @@
     const h = (location.hash || '#explore').slice(1).toLowerCase();
     let v = h, arg = null;
     if (h.startsWith('country-')) { v = 'country'; arg = h.slice(8); }
+    if (h.startsWith('analysis-')) { v = 'analysis'; arg = h.slice(9); }
     if (!views.includes(v)) v = 'explore';
     views.forEach(n => { document.getElementById('v-' + n).hidden = n !== v; });
     document.querySelectorAll('#nav a').forEach(a => {
@@ -41,6 +42,7 @@
     document.title = (v === 'country' && arg ? A.name(arg.toUpperCase()) + ' · ' : (v !== 'explore' ? v[0].toUpperCase() + v.slice(1) + ' · ' : '')) + 'World Demographic Atlas';
     window.scrollTo(0, 0);
     if (rendered[v] === key && v !== 'compare' && v !== 'history') return;
+    if (v === 'analysis' && rendered[v] && rendered[v] !== key && A.analysisSelect) { rendered[v] = key; A.analysisSelect(arg); return; }
     rendered[v] = key;
     try {
       if (v === 'explore') await A.renderExplore(root);
@@ -49,6 +51,7 @@
       else if (v === 'rankings') await A.renderRankings(root);
       else if (v === 'history') await A.renderHistory(root);
       else if (v === 'future') await A.renderFuture(root);
+      else if (v === 'analysis') await A.renderAnalysis(root, arg);
       else if (v === 'insights') await A.renderInsights(root);
       else if (v === 'sources') await A.renderSources(root);
     } catch (e) {

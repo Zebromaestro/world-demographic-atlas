@@ -171,11 +171,14 @@
     const svg = d3.select(el).append('svg');
     const G = A.meta.pyr_groups;
     let O = opts, year = opts.year;
-    const P = opts.pyr; const n = 21; const ny = P.m.length / n;
-    const get = (yy) => { const i = yy - P.y0; if (i < 0 || i >= ny) return null; return { m: P.m.slice(i * n, i * n + n), f: P.f.slice(i * n, i * n + n) }; };
-    // fixed domain over all years
+    let P = opts.pyr; const n = 21; let ny = P.m.length / n;
+    const getFrom = (Q, yy) => { const nq = Q.m.length / n, i = yy - Q.y0; if (i < 0 || i >= nq) return null; return { m: Q.m.slice(i * n, i * n + n), f: Q.f.slice(i * n, i * n + n) }; };
+    const get = yy => getFrom(P, yy);
+    // fixed domain over all years (and over the outline dataset, if one is given)
     let maxAbs = 0, maxPct = 0;
-    for (let i = 0; i < ny; i++) { let t = 0, mx = 0; for (let k = 0; k < n; k++) { const a = P.m[i * n + k], b = P.f[i * n + k]; t += a + b; mx = Math.max(mx, a, b); } maxAbs = Math.max(maxAbs, mx); maxPct = Math.max(maxPct, mx / t * 100); }
+    const scan = (Q, y0, y1) => { const nq = Q.m.length / n; for (let i = Math.max(0, y0 - Q.y0); i < Math.min(nq, y1 - Q.y0 + 1); i++) { let t = 0, mx = 0; for (let k = 0; k < n; k++) { const a = Q.m[i * n + k], b = Q.f[i * n + k]; t += a + b; mx = Math.max(mx, a, b); } maxAbs = Math.max(maxAbs, mx); maxPct = Math.max(maxPct, mx / t * 100); } };
+    const domain = () => { maxAbs = 0; maxPct = 0; scan(P, P.y0, P.y0 + ny - 1); if (O.ghostPyr) scan(O.ghostPyr, P.y0, P.y0 + ny - 1); };
+    domain();
     let W = 0;
     function draw() {
       if (!W) return;
@@ -190,19 +193,19 @@
       const xl = d3.scaleLinear().domain([0, dom]).range([0, half]);
       const yb = d3.scaleBand().domain(d3.range(n)).range([H - m.b, m.t]).paddingInner(0.12);
       const cx = m.l + half;
-      const proj = year > A.LAST_OBS;
+      const proj = year > A.LAST_OBS && !O.model;
       const g = svg.append('g');
       [['m', -1, 'var(--male)'], ['f', 1, 'var(--female)']].forEach(([k, s, col]) => {
         g.append('g').selectAll('rect').data(d[k]).join('rect')
           .attr('x', (v) => s < 0 ? cx - xl(val(v)) : cx + mid).attr('y', (v, i) => yb(i)).attr('height', yb.bandwidth())
           .attr('width', v => Math.max(0, xl(val(v)))).attr('fill', col).attr('rx', 2).attr('opacity', proj ? 0.55 : 1)
           .attr('stroke', proj ? col : null).attr('stroke-dasharray', proj ? '3 2' : null)
-          .on('pointermove', (ev, v) => { const i = d[k].indexOf(v); const other = d[k === 'm' ? 'f' : 'm'][i]; A.tipShow(ev, { h: `Age ${G[i]} · ${year}`, rows: [{ k: k === 'm' ? 'Men' : 'Women', v: A.big(v * 1000) + ' (' + (v / tot * 100).toFixed(2) + '%)', color: col }, { k: k === 'm' ? 'Women' : 'Men', v: A.big(other * 1000) + ' (' + (other / tot * 100).toFixed(2) + '%)', color: k === 'm' ? 'var(--female)' : 'var(--male)' }], f: proj ? 'Projection (UN medium)' : 'Official data (UN WPP 2024)' }); })
+          .on('pointermove', (ev, v) => { const i = d[k].indexOf(v); const other = d[k === 'm' ? 'f' : 'm'][i]; A.tipShow(ev, { h: `Age ${G[i]} · ${year}`, rows: [{ k: k === 'm' ? 'Men' : 'Women', v: A.big(v * 1000) + ' (' + (v / tot * 100).toFixed(2) + '%)', color: col }, { k: k === 'm' ? 'Women' : 'Men', v: A.big(other * 1000) + ' (' + (other / tot * 100).toFixed(2) + '%)', color: k === 'm' ? 'var(--female)' : 'var(--male)' }], f: O.model ? 'Your scenario (model result, not data)' : proj ? 'Projection (UN medium)' : 'Official data (UN WPP 2024)' }); })
           .on('pointerleave', A.tipHide);
       });
       // ghost outline
-      if (O.ghost != null && O.ghost !== year) {
-        const gd = get(O.ghost);
+      if (O.ghostPyr || (O.ghost != null && O.ghost !== year)) {
+        const gd = O.ghostPyr ? getFrom(O.ghostPyr, year) : get(O.ghost);
         if (gd) {
           const gt = gd.m.reduce((a, b) => a + b, 0) + gd.f.reduce((a, b) => a + b, 0);
           const gv = v => O.pct ? v / gt * 100 : v;
@@ -230,7 +233,7 @@
       if (O.onDraw) O.onDraw(year, d, tot);
     }
     observe(el, w => { W = w; draw(); });
-    return { set(y, o) { year = y; if (o) O = Object.assign({}, O, o); draw(); }, get, years: [P.y0, P.y0 + ny - 1] };
+    return { set(y, o) { year = y; if (o) O = Object.assign({}, O, o); draw(); }, setData(Q, o) { P = Q; ny = P.m.length / n; if (o) O = Object.assign({}, O, o); domain(); draw(); }, get, years: [P.y0, P.y0 + ny - 1] };
   };
   A.pyrStats = function (d) {
     // median age and dependency from 5-year groups (approximation within group)
@@ -331,7 +334,7 @@
         .attr('stroke', d => O.hl && O.hl.includes(d.iso) ? 'var(--ink)' : null).attr('stroke-width', d => O.hl && O.hl.includes(d.iso) ? 2 : 1)
         .style('cursor', 'pointer')
         .on('pointermove', (ev, d) => A.tipShow(ev, { h: d.name, rows: [{ k: O.xLabel, v: O.fx(d.x) + (d.xy && d.xy !== O.year ? ` (${d.xy})` : '') }, { k: O.yLabel, v: O.fy(d.y) + (d.yy && d.yy !== O.year ? ` (${d.yy})` : '') }, { k: 'Population', v: A.big(d.s) }], f: d.reg }))
-        .on('pointerleave', A.tipHide).on('click', (ev, d) => { location.hash = 'country-' + d.iso.toLowerCase(); });
+        .on('pointerleave', A.tipHide).on('click', (ev, d) => { if (O.click) O.click(d.iso); else location.hash = 'country-' + d.iso.toLowerCase(); });
       (O.hl || []).forEach(iso => { const d = ok.find(p => p.iso === iso); if (d) svg.append('text').attr('class', 'lab').attr('x', x(d.x) + Math.max(3, r(d.s)) + 4).attr('y', y(d.y) + 4).text(d.name); });
       if (O.trend && ok.length > 10) {
         const X = ok.map(p => O.logx ? Math.log(p.x) : p.x), Y = ok.map(p => O.logy ? Math.log(p.y) : p.y);

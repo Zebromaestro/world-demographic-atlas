@@ -53,7 +53,8 @@ for f in "$DL"/historical-basemaps/geojson/world_*.geojson; do
     -rename-layers b -o "docs/data/borders/$y.json" format=topojson quantization=100000
 done
 
-# 4. Indicators, country files, metadata, then the computed insights
+# 4. Indicators, country files, metadata, then the computed insights and the Analysis page's models
 python3 -I build/build_data.py docs/data
 python3 -I build/insights.py docs/data
+python3 -I build/analysis.py docs/data    # simulator inputs, crisis detector, birth echoes, fertility transition speed (about 3 minutes)
 echo "Done. Serve the docs folder with any static server, e.g.  cd docs && python3 -m http.server"

@@ -290,8 +290,9 @@
     const evs = await A.events();
     const mine = evs.filter(e => agg ? (iso === 'WLD' ? !e.iso.length : false) : e.iso.includes(iso));
     const ovl = sh => mine.find(e => sh.y >= e.y[0] - 1 && sh.y <= e.y[1] + 1);
-    $('c-shocks').innerHTML = shocks.length ? `<h3>Shocks detected in the UN data, 1950–2023</h3><p class="small muted">Years in which population fell 3% or more, life expectancy dropped 3+ years, or births changed sharply. Detected automatically; the matching event, where there is one, is named.</p>` +
-      shocks.map(sh => { const e = ovl(sh); return `<div class="shock"><b>${sh.y}</b>: ${A.esc(sh.msgs.join('; '))}.${e ? ` <span class="muted">Related: ${A.esc(e.t)}.</span>` : ''}</div>`; }).join('') : '<p class="muted small">No sharp one-year shocks (3%+ population loss, 3+ year life expectancy drop or abrupt birth swings) appear in the UN estimates for 1950–2023.</p>';
+    const anaLink = agg ? '' : `<p class="small"><a href="#analysis-${iso.toLowerCase()}">Open ${A.esc(c.name)} in the Analysis tools</a>: a what-if population simulator, the crisis detector, echoes in births and how fast fertility fell.</p>`;
+    $('c-shocks').innerHTML = anaLink + (shocks.length ? `<h3>Shocks detected in the UN data, 1950–2023</h3><p class="small muted">Years in which population fell 3% or more, life expectancy dropped 3+ years, or births changed sharply. Detected automatically; the matching event, where there is one, is named.</p>` +
+      shocks.map(sh => { const e = ovl(sh); return `<div class="shock"><b>${sh.y}</b>: ${A.esc(sh.msgs.join('; '))}.${e ? ` <span class="muted">Related: ${A.esc(e.t)}.</span>` : ''}</div>`; }).join('') : '<p class="muted small">No sharp one-year shocks (3%+ population loss, 3+ year life expectancy drop or abrupt birth swings) appear in the UN estimates for 1950–2023.</p>');
     A.renderEvents($('c-events'), mine, { headline: mine.length ? `<h3 style="margin-top:22px">Events that shaped ${A.esc(c.name)}'s population</h3>` : `<p class="muted small" style="margin-top:14px">No events in the atlas's curated list are tagged with ${A.esc(c.name)} yet. See the <a href="#history">History</a> page for global events.</p>` });
   };
 

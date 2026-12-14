@@ -10,10 +10,11 @@ An interactive atlas of the population of every country, from the first farmers 
 - **Rankings** for any indicator and year, filterable by region.
 - **History**: 27 border snapshots from 3000 BCE to 2010, and 45 sourced entries on wars, epidemics, famines, colonisation, migration and policy.
 - **Future**: the UN 2024 projections with prediction intervals, peak years, shrinking and growing countries, ageing.
+- **Analysis**: four model-based tools, labelled as model results: a what-if population simulator (cohort-component projection from UN age data, with the long-run growth rate and stable age structure from the Leslie matrix), a crisis detector that flags unusual collapses in life expectancy, a spectral test for generation-long echoes in births, and S-curve fits measuring how fast fertility fell.
 - **Insights**: statistics and correlations computed from the data at build time.
 - **Sources**: every dataset, licence and method.
 
-Every value is labelled as **official data** (UN or World Bank estimates), **historical estimate** (reconstructions such as Gapminder before 1950 and HYDE before 1800) or **projection** (UN medium scenario). Charts draw them solid, dotted and dashed. Missing data are shown as gaps, never filled in.
+Every value is labelled as **official data** (UN or World Bank estimates), **historical estimate** (reconstructions such as Gapminder before 1950 and HYDE before 1800) or **projection** (UN medium scenario). Results of the site's own models appear only on the Analysis page and are labelled **model result**. Charts draw them solid, dotted and dashed. Missing data are shown as gaps, never filled in.
 
 ## Run it locally
 
@@ -37,7 +38,7 @@ pip install -r build/requirements.txt
 bash build/build.sh
 ```
 
-`build/build.sh` shallow-clones the public data repositories into `downloads/`, rebuilds the map files with mapshaper, then runs `build/build_data.py` (indicators, country files, metadata) and `build/insights.py` (the computed insights). `docs/data/events.json`, the history entries, is written by hand; each entry links to its sources and its figures were checked against the data.
+`build/build.sh` shallow-clones the public data repositories into `downloads/`, rebuilds the map files with mapshaper, then runs `build/build_data.py` (indicators, country files, metadata), `build/insights.py` (the computed insights) and `build/analysis.py` (the Analysis page: `docs/data/sim/` simulator inputs and `docs/data/analysis.json`). The simulator itself runs in the browser (`docs/js/analysis.js`) with the same equations as `build/analysis.py`, which also checks it against the UN's own projections. `docs/data/events.json`, the history entries, is written by hand; each entry links to its sources and its figures were checked against the data.
 
 ## Data sources and licences
 
