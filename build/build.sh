@@ -37,8 +37,11 @@ clone owid/owid-datasets owid-datasets \
   "datasets/Years of Schooling - based on Lee-Lee (2016), Barro-Lee (2018) and UNDP (2018)"
 clone factbook/factbook.json factbook.json .                           # CIA World Factbook as JSON
 clone aourednik/historical-basemaps historical-basemaps geojson        # historical borders (GPL-3.0)
+clone datasets/international-migrant-stock international-migrant-stock data   # UN DESA International Migrant Stock 2024 (origin x destination)
 npm install --no-save world-atlas@2.0.2 mapshaper@0.6.102
 
+# raw/wup2025_cities.txt is a compact extract of UN World Urbanization Prospects 2025 (cities reaching 2 million,
+# city size classes, share living in cities); population.un.org is not reachable from every build machine.
 # raw/owid_hyde_sparse.txt is a small extract of OWID's "population_historical" grapher (HYDE 3.3 before 1800).
 # It is kept in the repository because OWID's site is not reachable from every build machine.
 
@@ -57,4 +60,5 @@ done
 python3 -I build/build_data.py docs/data
 python3 -I build/insights.py docs/data
 python3 -I build/analysis.py docs/data    # simulator inputs, crisis detector, birth echoes, fertility transition speed (about 3 minutes)
+python3 -I build/features.py docs/data    # Migration and Cities pages: mig.json (migrant corridors) and cities.json
 echo "Done. Serve the docs folder with any static server, e.g.  cd docs && python3 -m http.server"

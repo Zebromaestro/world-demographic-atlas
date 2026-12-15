@@ -51,9 +51,46 @@ window.A = (function () {
     A.ind = {}; m.ind.forEach(i => A.ind[i.id] = i);
     A.ents = {}; m.countries.forEach(c => A.ents[c.iso] = c); m.aggs.forEach(c => A.ents[c.iso] = Object.assign({ agg: true }, c));
     A.isoList = m.countries.map(c => c.iso);
-    A.src = m.src;
+    A.src = Object.assign({}, m.src, A.EXTRA_SRC);
+  };
+  /* sources used only by the Migration and Cities pages (data built by build/features.py) */
+  A.EXTRA_SRC = {
+    ims: { name: 'International Migrant Stock 2024 (by origin and destination)', org: 'UN DESA Population Division', url: 'https://www.un.org/development/desa/pd/content/international-migrant-stock', via: 'https://github.com/datasets/international-migrant-stock', license: 'CC BY 3.0 IGO' },
+    wup: { name: 'World Urbanization Prospects 2025 (cities and degree of urbanisation)', org: 'UN DESA Population Division', url: 'https://population.un.org/wup/', license: 'CC BY 3.0 IGO' }
+  };
+
+  /* ---------- shareable URL state: #view-arg?key=value&... ---------- */
+  A.qs = {};
+  A.lastQS = {}; // last query string written by each view path (main.js restores it when you come back)
+  A.parseHash = function () {
+    const raw = (location.hash || '#explore').slice(1);
+    const i = raw.indexOf('?');
+    const path = i < 0 ? raw : raw.slice(0, i), query = i < 0 ? '' : raw.slice(i + 1);
+    const qs = {}; new URLSearchParams(query).forEach((v, k) => { qs[k] = v; });
+    return { path, qs };
+  };
+  /* update the query part of the current view's URL without re-rendering (replaceState fires no hashchange) */
+  A.setQS = function (o) {
+    const { path, qs } = A.parseHash();
+    const keep = qs.embed ? { embed: qs.embed } : {};
+    const q = new URLSearchParams();
+    Object.entries(Object.assign({}, o, keep)).forEach(([k, v]) => { if (v != null && v !== '') q.set(k, v); });
+    const qq = q.toString().replace(/%2C/gi, ','); // commas are fine in a fragment and easier to read
+    const h = '#' + (path || 'explore') + (qq ? '?' + qq : '');
+    A.qs = Object.assign({}, o, keep);
+    const own = new URLSearchParams(q); own.delete('embed'); A.lastQS[path || 'explore'] = own.toString().replace(/%2C/gi, ',');
+    if (location.hash !== h) history.replaceState(null, '', h);
+    const c = document.getElementById('embed-credit'); if (c) c.href = A.shareURL(false);
+  };
+  A.qint = (k, lo, hi) => { const v = parseInt(A.qs[k], 10); return isFinite(v) && v >= lo && v <= hi ? v : null; };
+  A.shareURL = function (embed) {
+    const { path, qs } = A.parseHash();
+    if (embed) qs.embed = '1'; else delete qs.embed;
+    const q = new URLSearchParams(qs).toString().replace(/%2C/gi, ',');
+    return location.origin + location.pathname + '#' + (path || 'explore') + (q ? '?' + q : '');
   };
   A.name = iso => (A.ents[iso] && A.ents[iso].name) || iso;
+  A.poss = n => n + (/s$/.test(n) ? '’' : '’s'); // possessive: Japan’s, High-income countries’
   A.isAgg = iso => !!(A.ents[iso] && A.ents[iso].agg);
 
   /* ---------- series helpers ---------- */
@@ -225,7 +262,7 @@ window.A = (function () {
     return (includeAgg ? `<optgroup label="World and regions">${A.meta.aggs.map(c => `<option value="${c.iso}"${c.iso === sel ? ' selected' : ''}>${A.esc(c.name)}</option>`).join('')}</optgroup>` : '') +
       `<optgroup label="Countries and territories">${cs.map(c => `<option value="${c.iso}"${c.iso === sel ? ' selected' : ''}>${A.esc(c.name)}</option>`).join('')}</optgroup>`;
   };
-  A.slider = function (id, min, max, val, tierInd) {
+  A.slider = function (id, min, max, val, tierInd, step) {
     const span = max - min || 1; const seg = [];
     if (tierInd) {
       const t = (A.ind[tierInd] || {}).tier || { h: 1949, o: A.LAST_OBS };
@@ -234,7 +271,7 @@ window.A = (function () {
       if (o > Math.max(h, min - 1)) seg.push(['t-obs', (o - Math.max(h + 1, min)) / span]);
       if (o < max) seg.push(['t-proj', (max - o) / span]);
     } else seg.push(['t-obs', 1]);
-    return `<div class="range"><div class="track">${seg.map(s => `<b class="${s[0]}" style="width:${(s[1] * 100).toFixed(2)}%"></b>`).join('')}</div><input type="range" id="${id}" min="${min}" max="${max}" step="1" value="${val}" aria-label="Year"></div>`;
+    return `<div class="range"><div class="track">${seg.map(s => `<b class="${s[0]}" style="width:${(s[1] * 100).toFixed(2)}%"></b>`).join('')}</div><input type="range" id="${id}" min="${min}" max="${max}" step="${step || 1}" value="${val}" aria-label="Year"></div>`;
   };
   return A;
 })();

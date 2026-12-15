@@ -1,6 +1,6 @@
 /* Boot, routing and search */
 (function (A) {
-  const views = ['explore', 'country', 'compare', 'rankings', 'history', 'future', 'analysis', 'insights', 'sources'];
+  const views = ['explore', 'country', 'compare', 'rankings', 'tools', 'migration', 'cities', 'history', 'future', 'analysis', 'insights', 'sources'];
   const rendered = {};
   const bar = document.getElementById('loadbar'), msg = document.getElementById('loadmsg');
 
@@ -15,6 +15,7 @@
       A.geoFeats = A.rewind(topojson.feature(geo, geo.objects.countries)).features.filter(f => f.id !== 'ATA' && f.properties.n !== 'Antarctica');
       document.getElementById('loading').remove();
       setupSearch();
+      A.setupShare();
       window.addEventListener('hashchange', route);
       route();
     } catch (e) {
@@ -23,15 +24,19 @@
     }
   }
 
-  function stopAll() { ['stopExplore', 'stopCountry', 'stopCompare', 'stopHistory', 'stopInsights'].forEach(f => A[f] && A[f]()); A.tipHide(); }
+  function stopAll() { ['stopExplore', 'stopCountry', 'stopCompare', 'stopHistory', 'stopInsights', 'stopTools', 'stopMigration', 'stopCities'].forEach(f => A[f] && A[f]()); A.tipHide(); }
 
   async function route() {
     stopAll();
-    const h = (location.hash || '#explore').slice(1).toLowerCase();
+    const { path, qs } = A.parseHash();
+    A.qs = qs; A.applyEmbed();
+    const h = (path || 'explore').toLowerCase();
+    const query = new URLSearchParams(Object.entries(qs).filter(([k]) => k !== 'embed')).toString().replace(/%2C/gi, ',');
     let v = h, arg = null;
     if (h.startsWith('country-')) { v = 'country'; arg = h.slice(8); }
     if (h.startsWith('analysis-')) { v = 'analysis'; arg = h.slice(9); }
-    if (!views.includes(v)) v = 'explore';
+    if (h.startsWith('tools-')) { v = 'tools'; arg = h.slice(6); }
+    if (!views.includes(v)) { v = 'explore'; if (path && path !== 'explore') history.replaceState(null, '', '#explore'); }
     views.forEach(n => { document.getElementById('v-' + n).hidden = n !== v; });
     document.querySelectorAll('#nav a').forEach(a => {
       const t = a.getAttribute('href').slice(1); const cur = t === v || (v === 'country' && t.startsWith('country-'));
@@ -41,14 +46,24 @@
     const key = v + ':' + (arg || '');
     document.title = (v === 'country' && arg ? A.name(arg.toUpperCase()) + ' · ' : (v !== 'explore' ? v[0].toUpperCase() + v.slice(1) + ' · ' : '')) + 'World Demographic Atlas';
     window.scrollTo(0, 0);
-    if (rendered[v] === key && v !== 'compare' && v !== 'history') return;
+    // returning to a view already on screen keeps its state; a link with different settings in the URL re-renders it
+    const P = path || 'explore', last = A.lastQS[P] || '';
+    if (rendered[v] === key && (!query || query === last) && v !== 'compare' && v !== 'history') {
+      if (!query && last) history.replaceState(null, '', '#' + P + '?' + last + (qs.embed ? '&embed=' + qs.embed : ''));
+      A.qs = Object.assign(Object.fromEntries(new URLSearchParams(last)), qs.embed ? { embed: qs.embed } : {});
+      return;
+    }
     if (v === 'analysis' && rendered[v] && rendered[v] !== key && A.analysisSelect) { rendered[v] = key; A.analysisSelect(arg); return; }
+    if (v === 'tools' && rendered[v] && rendered[v] !== key && A.toolsSelect && !query) { rendered[v] = key; A.toolsSelect(arg); return; }
     rendered[v] = key;
     try {
       if (v === 'explore') await A.renderExplore(root);
       else if (v === 'country') await A.renderCountry(root, arg || 'wld');
       else if (v === 'compare') await A.renderCompare(root);
       else if (v === 'rankings') await A.renderRankings(root);
+      else if (v === 'tools') await A.renderTools(root, arg);
+      else if (v === 'migration') await A.renderMigration(root);
+      else if (v === 'cities') await A.renderCities(root);
       else if (v === 'history') await A.renderHistory(root);
       else if (v === 'future') await A.renderFuture(root);
       else if (v === 'analysis') await A.renderAnalysis(root, arg);

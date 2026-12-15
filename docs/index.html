@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>World Demographic Atlas</title>
-<meta name="claude:search" content="An interactive world demographic atlas: a choropleth world map with a time slider from 1800 to 2100, country profiles with animated population pyramids, comparisons, rankings, historical borders and events, and UN projections to 2100. It works like a mix of a historical atlas, a demographic research platform and Our World in Data, with every value labelled as official data, historical estimate or projection and every source cited.">
+<meta name="claude:search" content="An interactive world demographic atlas: a choropleth world map with a time slider from 1800 to 2100, country profiles with animated population pyramids, comparisons, rankings, a "where would I rank" tool, a demographic dividend tracker, country lookalikes, migration corridors and city growth maps, historical borders and events, and UN projections to 2100. It works like a mix of a historical atlas, a demographic research platform and Our World in Data, with every value labelled as official data, historical estimate or projection and every source cited.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,12 +23,16 @@
       <a href="#country-wld">Profiles</a>
       <a href="#compare">Compare</a>
       <a href="#rankings">Rankings</a>
+      <a href="#tools">Tools</a>
+      <a href="#migration">Migration</a>
+      <a href="#cities">Cities</a>
       <a href="#history">History</a>
       <a href="#future">Future</a>
       <a href="#analysis">Analysis</a>
       <a href="#insights">Insights</a>
       <a href="#sources">Sources</a>
     </nav>
+    <button id="share" class="sharebtn" type="button" aria-label="Share or embed this view"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 11.5l4-4M7 8.5L5.2 10.3a3 3 0 004.2 4.2l1.8-1.8M13 11.5l1.8-1.8a3 3 0 00-4.2-4.2L8.8 7.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Share</span></button>
     <div class="search" id="search">
       <label class="sr" for="q">Find a country</label>
       <input id="q" type="search" placeholder="Search" aria-label="Find a country or region" autocomplete="off" spellcheck="false">
@@ -47,6 +51,9 @@
   <section id="v-country" class="view" hidden></section>
   <section id="v-compare" class="view" hidden></section>
   <section id="v-rankings" class="view" hidden></section>
+  <section id="v-tools" class="view" hidden></section>
+  <section id="v-migration" class="view" hidden></section>
+  <section id="v-cities" class="view" hidden></section>
   <section id="v-history" class="view" hidden></section>
   <section id="v-future" class="view" hidden></section>
   <section id="v-analysis" class="view" hidden></section>
@@ -56,8 +63,8 @@
 
 <footer class="foot band">
   <div class="wrap">
-    <p><strong>World Demographic Atlas.</strong> Built only from free, public data: UN World Population Prospects 2024, World Bank WDI, Gapminder, Our World in Data (incl. HYDE 3.3), the CIA World Factbook, Natural Earth and historical-basemaps. Data are shown for present-day borders unless stated.</p>
-    <p class="legend-tiers"><span class="tier obs">Official data</span> UN/World Bank estimates from censuses, surveys and registers. <span class="tier hist">Historical estimate</span> reconstructions for periods before modern statistics. <span class="tier proj">Projection</span> UN medium scenario with uncertainty ranges. <span class="tier mod">Model result</span> this site's own calculations on the data (Analysis page), never mixed into the data series. <a href="#sources">Sources and methods</a> · <a href="https://github.com/Zebromaestro/world-demographic-atlas" target="_blank" rel="noopener">Open-source code on GitHub</a></p>
+    <p><strong>World Demographic Atlas.</strong> Built only from free, public data: UN World Population Prospects 2024, UN International Migrant Stock 2024, UN World Urbanization Prospects 2025, World Bank WDI, Gapminder, Our World in Data (incl. HYDE 3.3), the CIA World Factbook, Natural Earth and historical-basemaps. Data are shown for present-day borders unless stated.</p>
+    <p class="legend-tiers"><span class="tier obs">Official data</span> UN/World Bank estimates from censuses, surveys and registers. <span class="tier hist">Historical estimate</span> reconstructions for periods before modern statistics. <span class="tier proj">Projection</span> UN medium scenario with uncertainty ranges. <span class="tier mod">Model result</span> this site's own calculations on the data (Analysis and Tools pages), never mixed into the data series. Every chart and map can be downloaded as an image or CSV, and every view has a shareable link. <a href="#sources">Sources and methods</a> · <a href="https://github.com/Zebromaestro/world-demographic-atlas" target="_blank" rel="noopener">Open-source code on GitHub</a></p>
   </div>
 </footer>
 
@@ -66,12 +73,15 @@
 <script src="js/d3.min.js"></script>
 <script src="js/topojson-client.min.js"></script>
 <script src="js/core.js"></script>
+<script src="js/share.js"></script>
 <script src="js/charts.js"></script>
 <script src="js/explore.js"></script>
 <script src="js/country.js"></script>
 <script src="js/compare.js"></script>
 <script src="js/pages.js"></script>
 <script src="js/analysis.js"></script>
+<script src="js/tools.js"></script>
+<script src="js/migcity.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

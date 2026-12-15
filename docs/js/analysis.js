@@ -7,21 +7,24 @@
   A.analysisData = () => A.once('analysis', () => A.fetchJSON('data/analysis.json'));
   const simCache = {};
   const loadSim = iso => { if (!simCache[iso]) simCache[iso] = A.fetchJSON('data/sim/' + iso + '.json').catch(e => { delete simCache[iso]; throw e; }); return simCache[iso]; };
+  A.loadSim = loadSim;
 
   /* =================== cohort-component engine (mirrors build/analysis.py) =================== */
   const a0 = (m0, fem) => fem ? (m0 >= 0.107 ? 0.35 : 0.053 + 2.8 * m0) : (m0 >= 0.107 ? 0.33 : 0.045 + 2.684 * m0);
   function lifeTable(mx, k, fem) {
-    const L = new Float64Array(101), T = new Float64Array(101);
+    const L = new Float64Array(101), T = new Float64Array(101), lx = new Float64Array(101);
     const m0 = mx[0] * k; let l = 1;
     for (let x = 0; x < 100; x++) {
+      lx[x] = l;
       const m = mx[x] * k, a = x === 0 ? a0(m0, fem) : 0.5;
       const q = Math.min(1, m / (1 + (1 - a) * m)), l1 = l * (1 - q);
       L[x] = l1 + a * (l - l1); l = l1;
     }
-    const m100 = mx[100] * k; L[100] = m100 > 0 ? l / m100 : l * 5;
+    const m100 = mx[100] * k; L[100] = m100 > 0 ? l / m100 : l * 5; lx[100] = l;
     let s = 0; for (let x = 100; x >= 0; x--) { s += L[x]; T[x] = s; }
-    return { L, T };
+    return { L, T, lx };
   }
+  A.lifeTable = lifeTable; // also used by the Tools page (remaining life expectancy)
   const e0Both = (inp, k) => (inp.srb * lifeTable(inp.mxM, k, false).T[0] + 100 * lifeTable(inp.mxF, k, true).T[0]) / (100 + inp.srb);
   function solveK(inp, target) {
     let lo = Math.log(0.005), hi = Math.log(40);
