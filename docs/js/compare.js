@@ -13,9 +13,21 @@
     ['Rich and poor', ['HIC', 'UMC', 'LMC', 'LIC']]
   ];
   const SNAP = ['pop', 'tfr', 'lex', 'median_age', 'pct65', 'nmr', 'urban', 'gdp', 'u5mr', 'school'];
+  const TRENDS = [['pop', 'Population', true], ['tfr', 'Births per woman'], ['lex', 'Life expectancy at birth'], ['median_age', 'Median age'], ['pct65', 'Aged 65 and over (%)'], ['nmr', 'Net migration per 1,000 people']];
+  let lastSt = null; // settings survive leaving and coming back to the page
 
   A.renderCompare = async function (root) {
-    const st = { ind: 'tfr', from: 1950, year: 2023, log: false };
+    const st = Object.assign({ ind: 'tfr', from: 1950, year: 2023, log: false, pm: 'side' }, lastSt || {});
+    const q = A.qs;
+    if (q.c) { const l = q.c.toUpperCase().split(',').filter(i => A.ents[i]).filter((v, i, a) => a.indexOf(v) === i).slice(0, 8); if (l.length) { A.compare = l; A.saveCompare(); } }
+    if (q.ind && A.ind[q.ind]) st.ind = q.ind;
+    if (['1800', '1950', '1990'].includes(q.from)) st.from = +q.from;
+    if (q.log != null) st.log = q.log === '1';
+    if (A.qint('y', 1950, 2100)) st.year = A.qint('y', 1950, 2100);
+    if (q.pm === 'overlay' || q.pm === 'side') st.pm = q.pm;
+    lastSt = st;
+    const sync = () => A.setQS({ c: A.compare.join(','), ind: st.ind, from: st.from !== 1950 ? st.from : null, log: st.log ? 1 : null, y: st.year, pm: st.pm === 'overlay' ? 'overlay' : null });
+    const pr = (a, b) => `aria-pressed="${a === b}"`;
     root.innerHTML = `
     <div class="hero band"><div class="wrap">
       <h1>Compare countries</h1>
@@ -31,8 +43,8 @@
     <div class="band"><div class="wrap">
       <div class="row" style="margin-bottom:10px">
         <label class="sr" for="k-ind">Indicator</label><select id="k-ind">${A.indOptions(st.ind)}</select>
-        <div class="seg" role="group" aria-label="Range" id="k-from"><button type="button" data-f="1800" aria-pressed="false">From 1800</button><button type="button" data-f="1950" aria-pressed="true">1950–2100</button><button type="button" data-f="1990" aria-pressed="false">1990–2050</button></div>
-        <div class="seg" role="group" aria-label="Scale" id="k-scale"><button type="button" data-s="lin" aria-pressed="true">Linear</button><button type="button" data-s="log" aria-pressed="false">Log</button></div>
+        <div class="seg" role="group" aria-label="Range" id="k-from"><button type="button" data-f="1800" ${pr(st.from, 1800)}>From 1800</button><button type="button" data-f="1950" ${pr(st.from, 1950)}>1950–2100</button><button type="button" data-f="1990" ${pr(st.from, 1990)}>1990–2050</button></div>
+        <div class="seg" role="group" aria-label="Scale" id="k-scale"><button type="button" data-s="lin" ${pr(st.log, false)}>Linear</button><button type="button" data-s="log" ${pr(st.log, true)}>Log</button></div>
       </div>
       <h2 id="k-title" style="font-size:24px"></h2>
       <div id="k-chart"></div>
@@ -40,10 +52,20 @@
       <p class="cap" id="k-src"></p>
     </div></div>
     <div class="band sec"><div class="wrap">
-      <h2>Population pyramids</h2>
-      <p class="intro">All pyramids use the same year and show each age group as a share of that country's population, so shapes are comparable whatever the size.</p>
-      <div class="timebar"><span class="yr" id="kp-yr">2023</span><button class="btn" id="kp-play" type="button">▶ Play</button><span id="kp-sl" style="flex:1;display:flex"></span><span id="kp-tier"></span></div>
+      <div class="row"><h2 style="margin:0">Population pyramids</h2><span class="spacer"></span>
+        <div class="seg" role="group" aria-label="Layout" id="kp-mode"><button type="button" data-pm="side" ${pr(st.pm, 'side')}>Side by side</button><button type="button" data-pm="overlay" ${pr(st.pm, 'overlay')}>Overlay</button></div></div>
+      <p class="intro" style="margin-top:8px">All pyramids use the same year and show each age group as a share of that place's population, so shapes are comparable whatever the size. Overlay draws up to four places on one pyramid.</p>
+      <div class="timebar"><span class="yr" id="kp-yr">${st.year}</span><button class="btn" id="kp-play" type="button">▶ Play</button><span id="kp-sl" style="flex:1;display:flex"></span><span id="kp-tier"></span></div>
       <div class="grid pyrs" id="k-pyrs" style="margin-top:14px"></div>
+      <div id="k-ovl" style="margin-top:14px;max-width:760px" hidden><div id="k-ovl-ch"></div><div class="keyrow" id="k-ovl-key"></div><p class="cap" id="k-ovl-cap"></p></div>
+    </div></div>
+    <div class="band sec"><div class="wrap">
+      <h2>Trends side by side</h2>
+      <p class="intro">Six measures for the same places from 1950 to the UN projections for 2100. Hover any chart to read all places for one year.</p>
+      <div class="keyrow" id="k-multi-key"></div>
+      <div class="grid g3" id="k-multi" style="margin-top:10px"></div>
+      <div class="keyrow"><span><i></i>Official data</span><span><i style="border-top-style:dashed"></i>Projection (UN medium)</span></div>
+      <p class="cap">Source: UN WPP 2024. Population on a log scale so large and small places fit together.</p>
     </div></div>
     <div class="band sec"><div class="wrap">
       <h2>Snapshot</h2>
@@ -74,10 +96,14 @@
       if (!series.length) { $('k-chart').innerHTML = '<p class="muted">No data for this selection.</p>'; chart = null; return; }
       if (!chart || !$('k-chart').querySelector('svg')) chart = A.lineChart($('k-chart'), o); else chart.update(o);
     }
-    let pyrs = [];
+    let pyrs = [], ovl = null;
     function drawPyrs() {
       const box = $('k-pyrs'); box.innerHTML = '';
-      pyrs = A.compare.filter(i => data[i] && data[i].pyr).map((iso, i) => {
+      root.querySelectorAll('#kp-mode button').forEach(x => x.setAttribute('aria-pressed', x.dataset.pm === st.pm));
+      box.hidden = st.pm === 'overlay'; $('k-ovl').hidden = st.pm !== 'overlay';
+      if (st.pm === 'overlay') { pyrs = []; drawOverlay(); return; }
+      ovl = null; $('k-ovl-ch').innerHTML = '';
+      pyrs = A.compare.filter(i => data[i] && data[i].pyr).map((iso) => {
         const d = document.createElement('div');
         d.innerHTML = `<h3 style="font-size:16px">${A.esc(A.name(iso))}</h3><div></div><p class="tiny muted"></p>`;
         box.appendChild(d);
@@ -85,10 +111,37 @@
         return A.pyramid(d.querySelector('div'), { pyr: data[iso].pyr, year: st.year, pct: true, height: 300, onDraw: (y, dd) => { const ps = A.pyrStats(dd); cap.textContent = `Median age ${ps.med.toFixed(1)} · 65+: ${ps.old.toFixed(1)}%`; } });
       });
     }
-    function setPyrYear(y) {
+    function ovlItems() { return A.compare.map((iso, i) => ({ iso, i })).filter(o => data[o.iso] && data[o.iso].pyr).slice(0, 4).map(o => ({ name: A.name(o.iso), pyr: data[o.iso].pyr, color: A.CAT[o.i % 8] })); }
+    function drawOverlay() {
+      const items = ovlItems();
+      const o = { items, year: st.year, height: 460 };
+      if (!ovl || !$('k-ovl-ch').querySelector('svg')) ovl = A.pyramidOverlay($('k-ovl-ch'), o); else ovl.update(o);
+      $('k-ovl-key').innerHTML = items.map((it, j) => `<span><i style="border-top-color:${it.color};border-top-width:${j ? 2 : 3}px"></i>${A.esc(it.name)}${j ? '' : ' (filled)'}</span>`).join('');
+      const n = A.compare.filter(i => data[i] && data[i].pyr).length;
+      $('k-ovl-cap').textContent = `Outlines show each age group as % of that place's population in ${st.year}${st.year > A.LAST_OBS ? ' (UN projection, dashed)' : ' (UN estimate)'}.` + (n > 4 ? ` Showing the first four of your ${n} places; remove some to overlay others.` : '');
+    }
+    function setPyrYear(y, tween) {
       st.year = y; $('kp-yr').textContent = y; const r = $('kp-range'); if (r) r.value = y;
       $('kp-tier').innerHTML = A.tierChip(y > A.LAST_OBS ? 'proj' : 'obs');
-      pyrs.forEach(p => p.set(y)); table();
+      if (st.pm === 'overlay') drawOverlay(); else pyrs.forEach(p => p.set(y, { tween: tween || 0 }));
+      table();
+    }
+    let multi = [];
+    function drawMulti() {
+      $('k-multi-key').innerHTML = A.compare.map((iso, i) => `<span><i style="border-top-color:${A.CAT[i % 8]};border-top-width:3px"></i>${A.esc(A.name(iso))}</span>`).join('');
+      const box = $('k-multi');
+      if (!multi.length) box.innerHTML = TRENDS.map(t => `<div><h3 style="font-size:16px">${A.esc(t[1])}</h3><div data-tr="${t[0]}"></div></div>`).join('');
+      multi = TRENDS.map((t, k) => {
+        const ind = t[0];
+        const series = A.compare.map((iso, i) => data[iso] ? { name: A.name(iso), color: A.CAT[i % 8], pts: A.pts(data[iso].s[ind], 1950, 2100), tierInd: ind } : null).filter(s => s && s.pts.length);
+        const o = { series, height: 210, x: [1950, 2100], tierInd: ind, fmt: (v, sh) => ind === 'pop' ? (sh ? A.bigAx(v) : A.big(v)) : A.fmt(ind, v, sh), log: !!t[2], logMin: 1000, xTicks: [1950, 2000, 2050, 2100], yMin0: ind !== 'nmr' && ind !== 'lex' };
+        if (ind === 'nmr') o.refLine = 0;
+        if (ind === 'tfr') { o.refLine = 2.1; }
+        const el = box.querySelector(`[data-tr="${ind}"]`);
+        if (!series.length) { el.innerHTML = '<p class="muted small">No data.</p>'; return null; }
+        if (multi[k] && el.querySelector('svg')) { multi[k].update(o); return multi[k]; }
+        return A.lineChart(el, o);
+      });
     }
     function table() {
       const y = Math.min(st.year, 2100);
@@ -105,34 +158,36 @@
       $('k-table').innerHTML = head + `<tbody>${rows}</tbody>`;
     }
     async function refresh() {
-      chips(); await loadAll(); drawChart(); drawPyrs(); setPyrYear(st.year);
+      chips(); await loadAll(); drawChart(); drawPyrs(); setPyrYear(st.year); drawMulti(); sync();
     }
     $('k-add').onchange = e => { const v = e.target.value; e.target.value = ''; if (!v || A.compare.includes(v)) return; A.compare.push(v); if (A.compare.length > 8) A.compare.shift(); A.saveCompare(); refresh(); };
     root.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { A.compare = PRESETS[+b.dataset.p][1].slice(); A.saveCompare(); refresh(); });
-    $('k-ind').onchange = e => { st.ind = e.target.value; const m = A.ind[st.ind]; st.log = m.scale === 'log' && st.ind !== 'pop' ? true : st.log && m.scale === 'log'; root.querySelectorAll('#k-scale button').forEach(x => x.setAttribute('aria-pressed', (x.dataset.s === 'log') === st.log)); drawChart(); };
-    root.querySelectorAll('#k-from button').forEach(b => b.onclick = () => { st.from = +b.dataset.f; root.querySelectorAll('#k-from button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawChart(); });
-    root.querySelectorAll('#k-scale button').forEach(b => b.onclick = () => { st.log = b.dataset.s === 'log'; root.querySelectorAll('#k-scale button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawChart(); });
+    $('k-ind').onchange = e => { st.ind = e.target.value; const m = A.ind[st.ind]; st.log = m.scale === 'log' && st.ind !== 'pop' ? true : st.log && m.scale === 'log'; root.querySelectorAll('#k-scale button').forEach(x => x.setAttribute('aria-pressed', (x.dataset.s === 'log') === st.log)); drawChart(); sync(); };
+    root.querySelectorAll('#k-from button').forEach(b => b.onclick = () => { st.from = +b.dataset.f; root.querySelectorAll('#k-from button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawChart(); sync(); });
+    root.querySelectorAll('#k-scale button').forEach(b => b.onclick = () => { st.log = b.dataset.s === 'log'; root.querySelectorAll('#k-scale button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawChart(); sync(); });
+    root.querySelectorAll('#kp-mode button').forEach(b => b.onclick = () => { st.pm = b.dataset.pm; drawPyrs(); setPyrYear(st.year); sync(); });
     $('kp-sl').innerHTML = A.slider('kp-range', 1950, 2100, st.year, 'pop');
-    $('kp-range').addEventListener('input', e => { A.stopCompare(); $('kp-play').textContent = '▶ Play'; setPyrYear(+e.target.value); });
+    $('kp-range').addEventListener('input', e => { A.stopCompare(); $('kp-play').textContent = '▶ Play'; setPyrYear(+e.target.value); sync(); });
+    const SPEED = A.reduced ? 400 : 140;
     $('kp-play').onclick = () => {
-      if (cmpTimer) { A.stopCompare(); $('kp-play').textContent = '▶ Play'; return; }
+      if (cmpTimer) { A.stopCompare(); $('kp-play').textContent = '▶ Play'; sync(); return; }
       if (st.year >= 2100) st.year = 1949;
       $('kp-play').textContent = '❚❚ Pause';
-      cmpTimer = setInterval(() => { if (st.year >= 2100) { A.stopCompare(); $('kp-play').textContent = '▶ Play'; return; } setPyrYear(st.year + 1); }, A.reduced ? 400 : 140);
+      cmpTimer = setInterval(() => { if (st.year >= 2100) { A.stopCompare(); $('kp-play').textContent = '▶ Play'; sync(); return; } setPyrYear(st.year + 1, A.reduced ? 0 : SPEED); }, SPEED);
     };
     await refresh();
   };
 
   /* ---------------- rankings ---------------- */
   A.renderRankings = async function (root) {
-    const st = { ind: 'pop', year: 2023, reg: '', q: '', sort: 'v', dir: -1, base: 1950 };
+    const st = { ind: A.qs.ind && A.ind[A.qs.ind] ? A.qs.ind : 'pop', year: A.qint('y', 1800, 2100) || 2023, reg: ['Africa', 'Asia', 'Europe', 'Latin America & Caribbean', 'Northern America', 'Oceania'].includes(A.qs.reg) ? A.qs.reg : '', q: '', sort: 'v', dir: -1, base: 1950 };
     root.innerHTML = `
     <div class="hero band"><div class="wrap">
       <h1>Rankings</h1>
       <p class="lede muted">Every country and territory, ranked on any indicator in any year from 1800 to 2100. Click a column to sort, a row to open the profile.</p>
       <div class="row" style="margin-top:12px">
         <label class="sr" for="r-ind">Indicator</label><select id="r-ind">${A.indOptions(st.ind)}</select>
-        <label class="sr" for="r-reg">Region</label><select id="r-reg"><option value="">All regions</option>${['Africa', 'Asia', 'Europe', 'Latin America & Caribbean', 'Northern America', 'Oceania'].map(r => `<option>${A.esc(r)}</option>`).join('')}</select>
+        <label class="sr" for="r-reg">Region</label><select id="r-reg"><option value="">All regions</option>${['Africa', 'Asia', 'Europe', 'Latin America & Caribbean', 'Northern America', 'Oceania'].map(r => `<option${r === st.reg ? ' selected' : ''}>${A.esc(r)}</option>`).join('')}</select>
         <label class="sr" for="r-q">Filter by name</label><input id="r-q" class="plain" type="search" placeholder="Filter by name" style="height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;padding:0 12px;font-size:16px">
         <label class="small muted" for="r-base">Change since</label><select id="r-base"><option value="1950">1950</option><option value="1990">1990</option><option value="2000">2000</option><option value="10">10 years earlier</option></select>
       </div>
@@ -154,6 +209,7 @@
       draw();
     }
     function draw() {
+      A.setQS({ ind: st.ind, y: st.year, reg: st.reg || null });
       $('r-yr').textContent = st.year; $('r-tier').innerHTML = A.tierChip(A.tier(st.ind, st.year));
       const by = st.base === 10 ? st.year - 10 : st.base;
       let rows = A.isoList.map(iso => {

@@ -87,16 +87,22 @@
 
     <section class="band sec" id="s-age"><div class="wrap">
       <h2>Age structure</h2>
-      <p class="intro">A population pyramid shows how many men and women there are at each age. Press play to watch ${A.esc(c.name)} move from the pyramid of a young, fast-growing population towards the column or inverted shape of an ageing one.</p>
+      <p class="intro">A population pyramid shows how many men and women there are at each age. Press play to watch ${A.esc(c.name)} move from the pyramid of a young, fast-growing population towards the column or inverted shape of an ageing one, from 1950 to 2100. Pick a generation to follow it up the pyramid as it ages.</p>
       ${c.pyr ? `<div class="pyr-wrap"><div>
         <div class="timebar"><span class="yr" id="p-yr"></span><button class="btn" id="p-play" type="button">▶ Play</button><span id="p-sl" style="flex:1;display:flex"></span></div>
         <div class="row" style="margin:8px 0">
           <label class="small muted" for="p-ghost">Outline</label><select id="p-ghost"><option value="">None</option><option value="1950">1950</option><option value="2023" selected>2023</option><option value="2050">2050</option><option value="2100">2100</option></select>
           <div class="seg" role="group" aria-label="Units"><button type="button" data-u="pct" aria-pressed="true">% of total</button><button type="button" data-u="abs" aria-pressed="false">People</button></div>
+          <label class="small muted" for="p-speed">Speed</label><select id="p-speed"><option value="260">Slow</option><option value="130" selected>Normal</option><option value="60">Fast</option></select>
+        </div>
+        <div class="row" style="margin:0 0 8px">
+          <label class="small muted" for="p-gen">Follow a generation</label><select id="p-gen"><option value="">None</option>${d3.range(1900, 2096, 5).map(y => `<option value="${y}">Born ${y}–${y + 4}</option>`).join('')}</select>
           <span id="p-tier"></span>
         </div>
         <div id="c-pyr"></div>
-        <p class="cap">Five-year age groups from UN WPP 2024 single-year estimates (to 2023) and medium projection (2024–2100). Projected years are drawn lighter with dashed edges; the black outline shows the comparison year.</p>
+        <p class="small" id="p-gen-txt" style="min-height:1.5em;margin:6px 0 4px"></p>
+        <p class="shock" id="p-ev" hidden></p>
+        <p class="cap">Five-year age groups from UN WPP 2024 single-year estimates (to 2023) and medium projection (2024–2100). Projected years are drawn lighter with dashed edges; the black outline shows the comparison year; the yellow band marks the chosen generation.${agg ? '' : ` See also <a href="#tools-lookalikes?c=${iso}&y=2023&t=2023">countries that look like ${A.esc(c.name)} today</a> and <a href="#tools-dividend?c=${iso}">its demographic window</a>.`}</p>
       </div>
       <div><div class="stats" id="p-stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
         <h3 style="margin-top:18px">Children and older people</h3><div id="c-agesh"></div>
@@ -198,25 +204,54 @@
 
     // ---- pyramid
     if (c.pyr) {
-      let year = 2023, ghost = 2023, pct = true;
-      const pyr = A.pyramid($('c-pyr'), { pyr: c.pyr, year, ghost, pct: true, height: 440, onDraw: (y, d) => {
+      let year = A.qint('py', 1950, 2100) || 2023, ghost = 2023, pct = true, gen = A.qint('gen', 1900, 2095), speed = 130;
+      if (gen != null) { gen -= gen % 5; $('p-gen').value = gen; }
+      const pyr = A.pyramid($('c-pyr'), { pyr: c.pyr, year, ghost, pct: true, cohort: gen, height: 440, onDraw: (y, d) => {
         const ps = A.pyrStats(d);
         const g = (k, v, sub) => `<div class="stat"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${sub || ''}</div></div>`;
         $('p-stats').innerHTML = g('Population', A.esc(A.big(ps.T)), y > A.LAST_OBS ? 'projection' : 'estimate') + g('Median age', ps.med.toFixed(1), 'from 5-year groups') + g('Under 15', ps.kids.toFixed(1) + '%') + g('Aged 65+', ps.old.toFixed(1) + '%') + g('65+ per 100 aged 15–64', ps.oadr.toFixed(0)) + g('Men per 100 women', ps.sr.toFixed(0));
       } });
       const [y0, y1] = pyr.years;
       $('p-sl').innerHTML = A.slider('p-range', y0, y1, year, 'pop');
-      const setY = y => { year = y; $('p-yr').textContent = y; $('p-range').value = y; $('p-tier').innerHTML = A.tierChip(y > A.LAST_OBS ? 'proj' : 'obs'); pyr.set(y, { ghost, pct }); };
-      $('p-range').addEventListener('input', e => { A.stopCountry(); $('p-play').textContent = '▶ Play'; setY(+e.target.value); });
+      // events and detected shocks named under the pyramid while it plays
+      let caps = [];
+      A.events().then(evs => {
+        const mine = evs.filter(e => agg ? (iso === 'WLD' ? !e.iso.length : false) : e.iso.includes(iso)).filter(e => e.y[1] >= 1940);
+        caps = mine.map(e => ({ a: e.y[0], b: e.y[1] + 2, t: `${A.yr(e.y[0])}${e.y[1] !== e.y[0] ? '–' + e.y[1] : ''}: ${e.t}` }))
+          .concat(detectShocks(c).map(sh => ({ a: sh.y, b: sh.y + 1, t: `${sh.y}: ${sh.msgs[0]} (UN data)` })));
+        evCap();
+      }).catch(() => { });
+      const evCap = () => { const on = caps.filter(e => year >= e.a && year <= e.b).slice(0, 2); $('p-ev').hidden = !on.length; $('p-ev').textContent = on.map(e => e.t).join(' · '); };
+      const genTxt = () => {
+        const el = $('p-gen-txt'); if (gen == null) { el.textContent = ''; return; }
+        const size = yy => { const d = pyr.get(yy); if (!d) return null; const g = Math.floor((yy - gen - 5) / 5); if (g < 0 || g > 20) return null; return { g, v: (d.m[g] + d.f[g]) * 1000, ages: A.meta.pyr_groups[g] }; };
+        // the generation lines up with a five-year age group every fifth year (born 1970–74: aged 0–4 in 1975, 5–9 in 1980 ...)
+        let first = gen + 5; while (first < y0) first += 5;
+        const now = gen + 5 + Math.floor((year - gen - 5) / 5) * 5;
+        const f = size(first), n = year >= gen + 5 ? size(now) : null;
+        const tag = yy => yy > A.LAST_OBS ? ' (projection)' : '';
+        if (year < gen) { el.textContent = `Born ${gen}–${gen + 4}: not born yet in ${year}.`; return; }
+        if (!f) { el.textContent = `Born ${gen}–${gen + 4}: outside the data for this period.`; return; }
+        el.innerHTML = `<b>Born ${gen}–${gen + 4}:</b> ${A.esc(A.big(f.v))} aged ${A.esc(f.ages)} in ${first}${tag(first)}` + (n && now !== first ? ` → ${A.esc(A.big(n.v))} aged ${A.esc(n.ages)} in ${now}${tag(now)} (${n.v >= f.v ? '+' : '−'}${Math.abs(n.v / f.v * 100 - 100).toFixed(0)}%; deaths and migration both change it)` : '') + '.';
+      };
+      const sync = () => A.setQS({ py: year !== 2023 ? year : null, gen });
+      const setY = (y, tw) => { year = y; $('p-yr').textContent = y; $('p-range').value = y; $('p-tier').innerHTML = A.tierChip(y > A.LAST_OBS ? 'proj' : 'obs'); pyr.set(y, { ghost, pct, cohort: gen, tween: tw || 0 }); genTxt(); evCap(); };
+      $('p-range').addEventListener('input', e => { A.stopCountry(); $('p-play').textContent = '▶ Play'; setY(+e.target.value); sync(); });
       $('p-ghost').onchange = e => { ghost = e.target.value ? +e.target.value : null; pyr.set(year, { ghost }); };
+      $('p-gen').onchange = e => { gen = e.target.value === '' ? null : +e.target.value; pyr.set(year, { cohort: gen }); genTxt(); sync(); };
+      $('p-speed').onchange = e => { speed = +e.target.value; if (pyrTimer) { A.stopCountry(); play(); } };
       root.querySelectorAll('#s-age .seg button').forEach(b => b.onclick = () => { pct = b.dataset.u === 'pct'; root.querySelectorAll('#s-age .seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); pyr.set(year, { pct }); });
-      $('p-play').onclick = () => {
-        if (pyrTimer) { A.stopCountry(); $('p-play').textContent = '▶ Play'; return; }
+      function play() {
         if (year >= y1) year = y0 - 1;
         $('p-play').textContent = '❚❚ Pause';
-        pyrTimer = setInterval(() => { if (year >= y1) { A.stopCountry(); $('p-play').textContent = '▶ Play'; return; } setY(year + 1); }, A.reduced ? 400 : 120);
+        const ms = A.reduced ? Math.max(400, speed) : speed;
+        pyrTimer = setInterval(() => { if (year >= y1) { A.stopCountry(); $('p-play').textContent = '▶ Play'; sync(); return; } setY(year + 1, A.reduced ? 0 : ms); }, ms);
+      }
+      $('p-play').onclick = () => {
+        if (pyrTimer) { A.stopCountry(); $('p-play').textContent = '▶ Play'; sync(); return; }
+        play();
       };
-      setY(2023);
+      setY(year);
       L('c-agesh', [one('pct_u15', 'Under 15', 'var(--c1)'), one('pct65', '65 and over', 'var(--c2)'), one('pct80', '80 and over', 'var(--c3)')], { fmt: v => v.toFixed(0) + '%', endLabels: true, height: 230 });
     }
 

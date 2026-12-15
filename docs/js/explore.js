@@ -1,9 +1,12 @@
 /* Home view: world map with time slider, rankings side panel, world stats, long-run chart */
 (function (A) {
   const d3 = window.d3;
-  const st = { ind: 'tfr', year: 2023, playing: null, order: 'desc' };
-  try { const s = JSON.parse(localStorage.getItem('wda-map') || '{}'); if (s.ind) st.ind = s.ind; if (s.year) st.year = s.year; } catch (e) { }
-  const save = () => { try { localStorage.setItem('wda-map', JSON.stringify({ ind: st.ind, year: st.year })); } catch (e) { } };
+  const st = { ind: 'tfr', year: 2023, playing: null, order: 'desc', cities: false };
+  try { const s = JSON.parse(localStorage.getItem('wda-map') || '{}'); if (s.ind) st.ind = s.ind; if (s.year) st.year = s.year; if (s.cities) st.cities = true; } catch (e) { }
+  const save = () => {
+    try { localStorage.setItem('wda-map', JSON.stringify({ ind: st.ind, year: st.year, cities: st.cities })); } catch (e) { }
+    if (!st.playing) A.setQS({ ind: st.ind, y: st.year, cities: st.cities ? 1 : null });
+  };
 
   A.worldMap = function (el, opts) {
     // opts: {colorOf(iso)->color|null, tip(iso, ev), click(iso), sel}
@@ -13,7 +16,13 @@
     const g = svg.append('g');
     const proj = d3.geoNaturalEarth1();
     const path = d3.geoPath(proj);
-    let W = 0, H = 0, paths;
+    let W = 0, H = 0, paths, K = 1;
+    // optional layer drawn above the countries (arcs, bubbles): opts.overlay(g, proj, W, H, k)
+    function overlay() {
+      if (!opts.overlay || !W) return;
+      let o = g.select('g.ovl'); if (o.empty()) o = g.append('g').attr('class', 'ovl');
+      o.selectAll('*').remove(); opts.overlay(o, proj, W, H, K);
+    }
     function layout(w) {
       W = w; H = Math.round(w * 0.5);
       proj.fitExtent([[4, 4], [W - 4, H - 4]], { type: 'Sphere' });
@@ -24,13 +33,13 @@
         .on('pointermove', (ev, f) => opts.tip(f.id, ev, f))
         .on('pointerleave', A.tipHide)
         .on('click', (ev, f) => opts.click && opts.click(f.id));
-      recolor();
+      recolor(); overlay();
     }
     function recolor() {
       if (!paths) return;
       paths.attr('fill', f => opts.colorOf(f.id) || 'var(--nodata)').classed('sel', f => opts.sel && opts.sel.includes(f.id));
     }
-    const zoom = d3.zoom().scaleExtent([1, 12]).on('zoom', ev => g.attr('transform', ev.transform));
+    const zoom = d3.zoom().scaleExtent([1, 12]).on('zoom', ev => { g.attr('transform', ev.transform); K = ev.transform.k; if (opts.onZoom) opts.onZoom(g.select('g.ovl'), K); });
     svg.call(zoom).on('wheel.zoom', null);
     const zb = document.createElement('div'); zb.className = 'zoom';
     zb.innerHTML = '<button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button><button type="button" aria-label="Reset zoom" style="font-size:14px">⟲</button>';
@@ -41,10 +50,14 @@
     br.onclick = () => svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity);
     const ro = new ResizeObserver(() => { const w = el.clientWidth; if (w && Math.abs(w - W) > 2) layout(w); });
     ro.observe(el);
-    return { recolor, set(o) { Object.assign(opts, o); recolor(); } };
+    if (opts.csv) A.exportable(el, { csv: opts.csv, title: opts.title, source: opts.source });
+    return { recolor, overlay, set(o) { Object.assign(opts, o); recolor(); }, proj: () => proj, k: () => K };
   };
 
   A.renderExplore = async function (root) {
+    if (A.qs.ind && A.ind[A.qs.ind]) st.ind = A.qs.ind;
+    if (A.qint('y', 1800, 2100)) st.year = A.qint('y', 1800, 2100);
+    if (A.qs.cities != null) st.cities = A.qs.cities === '1';
     const W = A.ents.WLD; const wld = await A.loadCountry('WLD');
     const s = wld.s;
     const p23 = A.at(s.pop, 2023);
@@ -60,11 +73,13 @@
             <select id="m-ind">${A.indOptions(st.ind)}</select>
             <button class="btn" id="m-play" type="button" aria-label="Play through time">▶ Play</button>
             <span id="m-tier"></span>
+            <label class="mapopts"><input type="checkbox" id="m-cities"${st.cities ? ' checked' : ''}> City bubbles</label>
           </div>
           <div class="timebar" style="margin-bottom:12px"><span class="yr" id="m-yr"></span><span id="m-slider" style="flex:1;display:flex"></span></div>
           <div id="m-map"></div>
           <div id="m-leg" style="margin-top:10px"></div>
           <p class="tiny muted" style="margin-top:6px" id="m-src"></p>
+          <p class="tiny muted" id="m-cnote" hidden></p>
         </div>
         <aside class="side card" style="color:var(--ink)">
           <div class="row"><h3 style="margin:0" id="m-side-h">Ranking</h3><span class="spacer"></span>
@@ -91,10 +106,14 @@
     <div class="band sec"><div class="wrap">
       <h2>Where to go next</h2>
       <div class="grid g4" style="margin-top:14px">
-        <a class="card" href="#country-jpn" style="text-decoration:none;color:inherit"><h3>Country profiles</h3><p class="muted small">Animated pyramids, fertility, mortality, migration, religion and language for 236 places.</p></a>
+        <a class="card" href="#country-jpn" style="text-decoration:none;color:inherit"><h3>Country profiles</h3><p class="muted small">Animated pyramids that follow a generation through time, plus fertility, mortality, migration, religion and language for 236 places.</p></a>
+        <a class="card" href="#tools-rank" style="text-decoration:none;color:inherit"><h3>Where would I rank?</h3><p class="muted small">Enter a birth year and country: how many people are older than you, how big your generation is, and what has changed since.</p></a>
+        <a class="card" href="#tools-dividend" style="text-decoration:none;color:inherit"><h3>Demographic dividend</h3><p class="muted small">Which countries are entering, in, or leaving the window when workers outnumber dependants.</p></a>
+        <a class="card" href="#tools-lookalikes" style="text-decoration:none;color:inherit"><h3>Country lookalikes</h3><p class="muted small">Which country today looks like Japan in 1970? Demographic matches across countries and years.</p></a>
+        <a class="card" href="#migration" style="text-decoration:none;color:inherit"><h3>Migration corridors</h3><p class="muted small">Where 304 million migrants were born and where they live now, 1990–2024, on an arc map.</p></a>
+        <a class="card" href="#cities" style="text-decoration:none;color:inherit"><h3>Cities and megacities</h3><p class="muted small">How 300 big cities grew from 1975 and where the UN expects megacities by 2050.</p></a>
+        <a class="card" href="#compare" style="text-decoration:none;color:inherit"><h3>Compare countries</h3><p class="muted small">Overlay population pyramids and trends for up to eight places.</p></a>
         <a class="card" href="#history" style="text-decoration:none;color:inherit"><h3>History and borders</h3><p class="muted small">Empires and colonies on a time slider, and 45 events that reshaped populations.</p></a>
-        <a class="card" href="#future" style="text-decoration:none;color:inherit"><h3>The future to 2100</h3><p class="muted small">Peak years, ageing and the shift of humanity towards Africa, with uncertainty.</p></a>
-        <a class="card" href="#insights" style="text-decoration:none;color:inherit"><h3>Insights and correlations</h3><p class="muted small">Surprising statistics, anomalies and how demography tracks income and schooling.</p></a>
       </div>
     </div></div>`;
 
@@ -110,8 +129,29 @@
         const r = A.mval(md, iso, st.year);
         A.tipShow(ev, { h: nm, rows: [{ k: A.ind[st.ind].label, v: r ? A.fmt(st.ind, r.v) : 'no data' }], f: r ? (r.y !== st.year ? `Latest value: ${r.y} · ` : st.year + ' · ') + A.tierLabel[A.tier(st.ind, r.y)] + ' · click for profile' : (A.ents[iso] ? 'click for profile' : '') });
       },
-      click: iso => { if (A.ents[iso]) location.hash = 'country-' + iso.toLowerCase(); }
+      click: iso => { if (A.ents[iso]) location.hash = 'country-' + iso.toLowerCase(); },
+      overlay: (g, proj, w, h, k) => { if (st.cities && cityData) A.drawCityBubbles(g, proj, cityData, A.cityStep(cityData, st.year), { k, w, small: true }); },
+      onZoom: (g, k) => A.zoomBubbles && A.zoomBubbles(g, k),
+      title: () => `${A.ind[st.ind].label}, ${st.year}`,
+      source: () => `${A.labelU(st.ind)}. Source: ${A.ind[st.ind].src.map(k => A.src[k] ? A.src[k].org.split(';')[0] : k).join(', ')}.` + (st.cities && cityData ? ' Cities: UN World Urbanization Prospects 2025.' : ''),
+      csv: () => {
+        const rows = [['iso3', 'country', 'year', A.labelU(st.ind), 'value year', 'status']];
+        A.isoList.forEach(iso => { const r = md ? A.mval(md, iso, st.year) : null; rows.push([iso, A.name(iso), st.year, r ? r.v : '', r ? r.y : '', r ? A.tierLabel[A.tier(st.ind, r.y)] : 'no data']); });
+        return rows;
+      }
     });
+    let cityData = null;
+    async function cityLayer() {
+      const note = $('m-cnote');
+      if (st.cities && !cityData) { try { cityData = await A.loadCities(); } catch (e) { cityData = null; } }
+      map.overlay();
+      if (!st.cities || !cityData) { note.hidden = true; return; }
+      const i = A.cityStep(cityData, st.year);
+      note.hidden = false;
+      note.innerHTML = i == null ? `City bubbles cover 1975–2050 (UN World Urbanization Prospects 2025); none are shown for ${st.year}.`
+        : `Bubbles: the ${cityData.cities.length} cities that reach 2 million people by 2050, sized by population in ${cityData.y0 + i * cityData.step} (UN WUP 2025, ${cityData.y0 + i * cityData.step > 2025 ? 'projection' : 'estimate'}; city sizes are published every 5 years). <a href="#cities">More on cities</a>.`;
+    }
+    $('m-cities').onchange = e => { st.cities = e.target.checked; save(); cityLayer(); };
     async function setInd(id) {
       st.ind = id; stop();
       md = await A.loadMap(id);
@@ -131,6 +171,7 @@
       const t = A.tier(st.ind, y);
       $('m-tier').innerHTML = A.tierChip(t);
       map.recolor();
+      if (st.cities) cityLayer();
       side();
     }
     function side() {
@@ -142,7 +183,7 @@
       $('m-top').innerHTML = rows.slice(0, 12).map((r, i) => `<li data-iso="${r.iso}"><span class="rk">${i + 1}</span><span>${A.esc(r.name)}</span><span class="v">${A.esc(A.fmt(st.ind, r.v, true))}${r.y !== st.year ? `<small class="muted"> ${r.y}</small>` : ''}</span></li>`).join('');
       A.bindIsoLinks($('m-top'));
     }
-    function stop() { if (st.playing) { clearInterval(st.playing); st.playing = null; $('m-play').textContent = '▶ Play'; } }
+    function stop() { if (st.playing) { clearInterval(st.playing); st.playing = null; $('m-play').textContent = '▶ Play'; save(); } }
     $('m-play').onclick = () => {
       if (st.playing) return stop();
       if (st.year >= md.y1) st.year = md.y0;
@@ -154,6 +195,7 @@
     root.querySelectorAll('.side .seg button').forEach(b => b.onclick = () => { st.order = b.dataset.o; root.querySelectorAll('.side .seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); side(); });
     A.stopExplore = stop;
     await setInd(st.ind);
+    if (st.cities) cityLayer();
 
     // ---- stats
     const stat = (k, ind, v23, v50, v2100, f) => `<div class="stat"><div class="k">${A.esc(k)}</div><div class="v">${A.esc(f(v23))}</div><div class="d">1950: <b>${A.esc(f(v50))}</b> · 2100: <b>${A.esc(f(v2100))}</b></div></div>`;
