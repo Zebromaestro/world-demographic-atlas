@@ -1,10 +1,17 @@
-/* World Demographic Atlas: shared state, data loading, formatting, tooltips */
+/* World in Numbers: shared state, data loading, formatting and tooltips for every explorer.
+   Each explorer page says where it is on its <html> element: data-root (path to the site root, e.g. "../"),
+   data-explorer (its name), data-compare-key and data-compare-default (the countries compared at first). */
 window.A = (function () {
   const A = {};
+  const CFG = document.documentElement.dataset;
+  A.ROOT = CFG.root || '';
+  A.BRAND = 'World in Numbers';
+  A.EXPLORER = CFG.explorer || 'Demographics';
   A.LAST_OBS = 2023;
   A.cache = { map: {}, c: {}, borders: {} };
-  A.compare = (function () { try { return JSON.parse(localStorage.getItem('wda-compare')) || null; } catch (e) { return null; } })() || ['JPN', 'NGA', 'USA', 'CHN', 'IND'];
-  A.saveCompare = function () { try { localStorage.setItem('wda-compare', JSON.stringify(A.compare)); } catch (e) { } };
+  const CMP_KEY = CFG.compareKey || 'wda-compare';
+  A.compare = (function () { try { return JSON.parse(localStorage.getItem(CMP_KEY)) || null; } catch (e) { return null; } })() || (CFG.compareDefault || 'JPN,NGA,USA,CHN,IND').split(',');
+  A.saveCompare = function () { try { localStorage.setItem(CMP_KEY, JSON.stringify(A.compare)); } catch (e) { } };
 
   /* ---------- text safety ---------- */
   const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -20,7 +27,7 @@ window.A = (function () {
 
   /* ---------- fetch with progress ---------- */
   A.fetchJSON = async function (url, onBytes) {
-    const r = await fetch(url);
+    const r = await fetch(/^(https?:)?\//.test(url) ? url : A.ROOT + url);
     if (!r.ok) throw new Error(url + ' ' + r.status);
     if (!onBytes || !r.body || !r.body.getReader) return r.json();
     const rd = r.body.getReader(); const chunks = []; let n = 0;
@@ -127,7 +134,7 @@ window.A = (function () {
     if (y <= t.o) return 'obs';
     return 'proj';
   };
-  A.tierLabel = { obs: 'Official data', hist: 'Historical estimate', proj: 'Projection' };
+  A.tierLabel = { obs: 'Official data', hist: 'Historical estimate', proj: 'Projection', mod: 'Model result', rate: 'Expert rating' };
   A.tierChip = (t, extra) => `<span class="tier ${t}">${A.tierLabel[t]}${extra ? ' · ' + A.esc(extra) : ''}</span>`;
 
   /* ---------- formatting ---------- */
@@ -164,12 +171,15 @@ window.A = (function () {
       case 'pct2': return (v > 0 ? '+' : '') + v.toFixed(2) + '%';
       case 'n0': return Math.round(v).toLocaleString('en-US');
       case 'n2': return v.toFixed(2);
-      case 'money': return '$' + (v >= 1e4 ? Math.round(v / 100) * 100 : Math.round(v)).toLocaleString('en-US');
+      case 'money': return (v < 0 ? '−$' : '$') + (Math.abs(v) >= 1e4 ? Math.round(Math.abs(v) / 100) * 100 : Math.round(Math.abs(v))).toLocaleString('en-US');
+      case 'usd': { const a = Math.abs(v), s = v < 0 ? '−$' : '$'; if (a >= 1e12) return s + (a / 1e12).toFixed(a >= 1e13 ? 1 : 2) + ' tn'; if (a >= 1e9) return s + (a / 1e9).toFixed(a >= 1e11 ? 0 : 1) + ' bn'; if (a >= 1e6) return s + (a / 1e6).toFixed(0) + ' m'; return s + Math.round(a).toLocaleString('en-US'); }
+      case 'spct': return (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(Math.abs(v) >= 100 ? 0 : 1) + '%';
+      case 'pcts': return (v < 0.995 ? v.toFixed(2) : v < 9.95 ? v.toFixed(1) : v.toFixed(1)) + '%';
       default: return (Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(1));
     }
   };
   A.labelU = ind => { const m = A.ind[ind] || {}; return !m.unit || (m.label || '').includes(m.unit) ? (m.label || ind) : `${m.label} (${m.unit})`; };
-  A.signed = (v, dp) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(dp == null ? 1 : dp);
+  A.signed = (v, dp) => { const t = Math.abs(v).toFixed(dp == null ? 1 : dp); return (+t === 0 ? '' : v > 0 ? '+' : '−') + t; };
   A.pctChange = (a, b) => (a && b != null) ? (b / a - 1) * 100 : null;
 
   /* ---------- colour scales ---------- */
@@ -192,6 +202,12 @@ window.A = (function () {
       const cols = [...DIVN, 'light-dark(#ececec,#3a3f44)', ...DIVP];
       const s = v => { if (v == null) return null; let i = 0; while (i < th.length && v > th[i]) i++; return cols[i]; };
       s.legend = { cols, th, div: true }; return s;
+    }
+    if (m.scale === 'th' && m.th) {
+      // fixed thresholds chosen for the indicator (inflation, debt): colours spread over the sequential ramp
+      const th = m.th, cols = SEQ.slice(SEQ.length - th.length - 1);
+      const s = v => { if (v == null) return null; let i = 0; while (i < th.length && v >= th[i]) i++; return cols[i]; };
+      s.legend = { cols, th }; return s;
     }
     const log = m.scale === 'log';
     let lo = q(0.02), hi = q(0.98);

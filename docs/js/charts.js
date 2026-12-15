@@ -58,7 +58,8 @@
       // zones
       const tierInd = O.tierInd || (series[0] && series[0].tierInd);
       if (tierInd && O.zones !== false) {
-        const t = (A.ind[tierInd] || {}).tier || { h: 1949, o: A.LAST_OBS };
+        const t0 = (A.ind[tierInd] || {}).tier || { h: 1949, o: A.LAST_OBS };
+        const t = O.tierO != null ? Object.assign({}, t0, { o: O.tierO }) : t0; // a chart of one country can start the projection zone at its own last reported year
         if (t.h && t.h > x0) {
           const xa = x(x0), xb = x(Math.min(t.h + 0.5, x1));
           svg.append('rect').attr('class', 'zone-hist').attr('x', xa).attr('y', m.t).attr('width', Math.max(0, xb - xa)).attr('height', H - m.t - m.b);
@@ -67,7 +68,7 @@
         if (t.o < x1) {
           const xa = x(Math.max(t.o + 0.5, x0)), xb = x(x1);
           svg.append('rect').attr('class', 'zone-proj').attr('x', xa).attr('y', m.t).attr('width', Math.max(0, xb - xa)).attr('height', H - m.t - m.b);
-          if (xb - xa > 60) svg.append('text').attr('class', 'zl').attr('x', xa + 6).attr('y', m.t + 14).text('Projection');
+          if (xb - xa > 60) svg.append('text').attr('class', 'zl').attr('x', xa + 6).attr('y', m.t + 14).text(O.projLabel || 'Projection');
         }
       }
       // grid + axes
@@ -111,7 +112,9 @@
         splitByTier(pts, tf).forEach(seg => {
           svg.append('path').attr('class', 'ln ' + seg.t).attr('stroke', s.color).attr('stroke-width', s.w || null).attr('d', line(seg.pts));
         });
-        if (pts.length < 40 || s.dots) svg.append('g').selectAll('circle').data(pts.filter(p => p[1] != null)).join('circle').attr('class', 'dot').attr('r', pts.length < 40 ? 3.2 : 0).attr('fill', s.color).attr('cx', d => x(d[0])).attr('cy', d => y(d[1]));
+        // dots mark single values in short or gappy series (a dense annual series reads better as a plain line)
+        const sparse = pts.length < 20 || pts.filter((p, i) => i && p[0] - pts[i - 1][0] > 1.5).length > pts.length / 5;
+        if (sparse || s.dots) svg.append('g').selectAll('circle').data(pts.filter(p => p[1] != null)).join('circle').attr('class', 'dot').attr('r', sparse || s.dots ? 3.2 : 0).attr('fill', s.color).attr('cx', d => x(d[0])).attr('cy', d => y(d[1]));
       });
       // end labels
       if (O.endLabels) {
@@ -150,7 +153,7 @@
           if (series.length > 1) rows.sort((a, b) => b.val - a.val);
           bandMaps.forEach((bm, k) => { const lo = bm[0].get(xx), hi = bm[1].get(xx); if (lo != null && hi != null) rows.push({ k: O.bands[k].name || 'range', v: fmt(lo) + ' – ' + fmt(hi) }); });
           const tInd = tierInd || null;
-          const tl = tInd ? A.tierLabel[A.tier(tInd, xx)] : (series[0] && series[0].tier ? A.tierLabel[series[0].tier] : '');
+          const tl = series[0] && series[0].tierFn ? A.tierLabel[series[0].tierFn(xx)] : tInd ? A.tierLabel[A.tier(tInd, xx)] : (series[0] && series[0].tier ? A.tierLabel[series[0].tier] : '');
           A.tipShow(ev, { h: (O.xfmt || String)(xx), rows, f: tl });
         })
         .on('pointerleave', () => { xh.style('display', 'none'); hdots.selectAll('*').remove(); A.tipHide(); });
@@ -378,7 +381,7 @@
   A.barsHTML = function (rows, opts) {
     opts = opts || {};
     const max = opts.max || d3.max(rows, r => Math.abs(r.v)) || 1;
-    return `<div class="bars${opts.two ? ' two' : ''}">${rows.map(r => `<div class="br${r.iso && opts.link !== false ? ' link' : ''}"${r.iso ? ` data-iso="${A.esc(r.iso)}"` : ''}><span class="n" title="${A.esc(r.name)}">${A.esc(r.name)}</span><span class="t"><b class="${r.v < 0 ? 'neg' : ''}" style="width:${Math.max(1, Math.abs(r.v) / max * 100).toFixed(1)}%${r.color ? ';background:' + r.color : ''}"></b></span><span class="v">${A.esc(opts.fmt ? opts.fmt(r.v) : r.v)}</span></div>`).join('')}</div>`;
+    return `<div class="bars${opts.two ? ' two' : ''}">${rows.map(r => `<div class="br${r.iso && opts.link !== false ? ' link' : ''}"${r.iso ? ` data-iso="${A.esc(r.iso)}"` : ''}><span class="n" title="${A.esc(r.name)}">${A.esc(r.name)}</span><span class="t"><b class="${r.v < 0 ? 'neg' : ''}" style="width:${Math.max(1, Math.abs(r.v) / max * 100).toFixed(1)}%${r.color ? ';background:' + r.color : ''}"></b></span><span class="v">${A.esc(opts.fmt ? opts.fmt(r.v, r) : r.v)}</span></div>`).join('')}</div>`;
   };
   A.bindIsoLinks = function (root) {
     root.querySelectorAll('[data-iso]').forEach(e => { if (e.dataset.bound) return; e.dataset.bound = 1; e.addEventListener('click', () => { location.hash = 'country-' + e.dataset.iso.toLowerCase(); }); });
@@ -462,10 +465,10 @@
       const g = svg.append('g');
       g.selectAll('circle').data(ok, d => d.iso).join('circle')
         .attr('cx', d => x(d.x)).attr('cy', d => y(d.y)).attr('r', d => Math.max(3, r(d.s || 0)))
-        .attr('fill', d => rc(d.reg)).attr('fill-opacity', d => O.hl && O.hl.length ? (O.hl.includes(d.iso) ? .95 : .18) : .75)
+        .attr('fill', d => O.color ? O.color(d) : rc(d.reg)).attr('fill-opacity', d => O.hl && O.hl.length ? (O.hl.includes(d.iso) ? .95 : .18) : .75)
         .attr('stroke', d => O.hl && O.hl.includes(d.iso) ? 'var(--ink)' : null).attr('stroke-width', d => O.hl && O.hl.includes(d.iso) ? 2 : 1)
         .style('cursor', 'pointer')
-        .on('pointermove', (ev, d) => A.tipShow(ev, { h: d.name, rows: [{ k: O.xLabel, v: O.fx(d.x) + (d.xy && d.xy !== O.year ? ` (${d.xy})` : '') }, { k: O.yLabel, v: O.fy(d.y) + (d.yy && d.yy !== O.year ? ` (${d.yy})` : '') }, { k: 'Population', v: A.big(d.s) }], f: d.reg }))
+        .on('pointermove', (ev, d) => A.tipShow(ev, { h: d.name, rows: [{ k: O.xLabel, v: O.fx(d.x) + (d.xy && d.xy !== O.year ? ` (${d.xy})` : '') }, { k: O.yLabel, v: O.fy(d.y) + (d.yy && d.yy !== O.year ? ` (${d.yy})` : '') }, { k: 'Population', v: A.big(d.s) }].concat(O.extraRows ? O.extraRows(d) : []), f: O.foot ? O.foot(d) : d.reg }))
         .on('pointerleave', A.tipHide).on('click', (ev, d) => { if (O.click) O.click(d.iso); else location.hash = 'country-' + d.iso.toLowerCase(); });
       (O.hl || []).forEach(iso => { const d = ok.find(p => p.iso === iso); if (d) svg.append('text').attr('class', 'lab').attr('x', x(d.x) + Math.max(3, r(d.s)) + 4).attr('y', y(d.y) + 4).text(d.name); });
       if (O.trend && ok.length > 10) {
@@ -485,5 +488,52 @@
     const mx = d3.mean(pairs, p => p[0]), my = d3.mean(pairs, p => p[1]);
     let a = 0, b = 0, c = 0; pairs.forEach(p => { a += (p[0] - mx) * (p[1] - my); b += (p[0] - mx) ** 2; c += (p[1] - my) ** 2; });
     return a / Math.sqrt(b * c);
+  };
+
+  /* ---------------- world choropleth (shared by every explorer) ---------------- */
+  A.worldMap = function (el, opts) {
+    // opts: {colorOf(iso)->color|null, tip(iso, ev), click(iso), sel}
+    el.classList.add('mapwrap'); el.textContent = '';
+    const feats = A.geoFeats;
+    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', opts.label || 'World map');
+    const g = svg.append('g');
+    const proj = d3.geoNaturalEarth1();
+    const path = d3.geoPath(proj);
+    let W = 0, H = 0, paths, K = 1;
+    // optional layer drawn above the countries (arcs, bubbles): opts.overlay(g, proj, W, H, k)
+    function overlay() {
+      if (!opts.overlay || !W) return;
+      let o = g.select('g.ovl'); if (o.empty()) o = g.append('g').attr('class', 'ovl');
+      o.selectAll('*').remove(); opts.overlay(o, proj, W, H, K);
+    }
+    function layout(w) {
+      W = w; H = Math.round(w * 0.5);
+      proj.fitExtent([[4, 4], [W - 4, H - 4]], { type: 'Sphere' });
+      svg.attr('viewBox', `0 0 ${W} ${H}`);
+      g.selectAll('*').remove();
+      g.append('path').attr('class', 'grat').attr('d', path(d3.geoGraticule10()));
+      paths = g.selectAll('path.c').data(feats).join('path').attr('class', 'c').attr('d', path)
+        .on('pointermove', (ev, f) => opts.tip(f.id, ev, f))
+        .on('pointerleave', A.tipHide)
+        .on('click', (ev, f) => opts.click && opts.click(f.id));
+      recolor(); overlay();
+    }
+    function recolor() {
+      if (!paths) return;
+      paths.attr('fill', f => opts.colorOf(f.id) || 'var(--nodata)').classed('sel', f => opts.sel && opts.sel.includes(f.id));
+    }
+    const zoom = d3.zoom().scaleExtent([1, 12]).on('zoom', ev => { g.attr('transform', ev.transform); K = ev.transform.k; if (opts.onZoom) opts.onZoom(g.select('g.ovl'), K); });
+    svg.call(zoom).on('wheel.zoom', null);
+    const zb = document.createElement('div'); zb.className = 'zoom';
+    zb.innerHTML = '<button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button><button type="button" aria-label="Reset zoom" style="font-size:14px">⟲</button>';
+    el.appendChild(zb);
+    const [bi, bo, br] = zb.querySelectorAll('button');
+    bi.onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1.6);
+    bo.onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.6);
+    br.onclick = () => svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity);
+    const ro = new ResizeObserver(() => { const w = el.clientWidth; if (w && Math.abs(w - W) > 2) layout(w); });
+    ro.observe(el);
+    if (opts.csv) A.exportable(el, { csv: opts.csv, title: opts.title, source: opts.source });
+    return { recolor, overlay, set(o) { Object.assign(opts, o); recolor(); }, proj: () => proj, k: () => K };
   };
 })(window.A);

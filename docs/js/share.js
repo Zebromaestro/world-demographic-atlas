@@ -13,7 +13,7 @@
       while (p) { if (/^H[1-4]$/.test(p.tagName)) return p.textContent.trim(); const h = p.querySelector && p.querySelector('h1,h2,h3,h4'); if (h && p.tagName !== 'DIV') return h.textContent.trim(); p = p.previousElementSibling; }
       n = n.parentElement;
     }
-    return document.title.replace(/ · World Demographic Atlas$/, '');
+    return document.title.replace(/ · [^·]+ · [^·]+$/, '').replace(/ · [^·]+$/, '');
   }
   function findCaption(el) {
     let n = el;
@@ -47,7 +47,7 @@
     const elBg = getComputedStyle(el).backgroundColor;
     const title = (typeof spec.title === 'function' ? spec.title() : spec.title) || findTitle(el);
     const src = ((typeof spec.source === 'function' ? spec.source() : spec.source) || findCaption(el) || '').replace(/\s+/g, ' ');
-    const foot = 'World Demographic Atlas · ' + location.host + location.pathname.replace(/index\.html$/, '') + (src ? ' · ' + (src.length > 170 ? src.slice(0, 167) + '…' : src) : '');
+    const foot = A.BRAND + ' · ' + A.EXPLORER + ' · ' + location.host + location.pathname.replace(/index\.html$/, '') + (src ? ' · ' + (src.length > 170 ? src.slice(0, 167) + '…' : src) : '');
     const pad = 16, th = 34, fh = 26, W = Math.round(w + pad * 2), H = Math.round(h + th + fh + pad);
     clone.setAttribute('x', pad); clone.setAttribute('y', pad + th); clone.setAttribute('width', w); clone.setAttribute('height', h);
     clone.setAttribute('viewBox', `0 0 ${w} ${h}`);
@@ -75,7 +75,7 @@
   }
   function csvText(rows, title) {
     const q = v => { const s = v == null ? '' : String(v); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-    const head = [`# ${title}`, `# World Demographic Atlas: ${A.shareURL(false)}`, '# Status: Official data = UN/World Bank estimates; Historical estimate = reconstruction; Projection = UN medium scenario; Model result = this site\'s own calculation'];
+    const head = [`# ${title}`, `# ${A.BRAND} · ${A.EXPLORER}: ${A.shareURL(false)}`, '# Status: ' + (A.STATUS_NOTE || 'Official data = UN/World Bank estimates; Historical estimate = reconstruction; Projection = UN medium scenario; Model result = this site\'s own calculation')];
     return head.join('\n') + '\n' + rows.map(r => r.map(q).join(',')).join('\n') + '\n';
   }
   A.exportCSV = (rows, title) => download(new Blob([csvText(rows, title)], { type: 'text/csv;charset=utf-8' }), slug(title) + '.csv');
@@ -168,7 +168,7 @@
     let c = document.getElementById('embed-credit');
     if (on) {
       if (!c) { c = document.createElement('a'); c.id = 'embed-credit'; c.className = 'embedcredit'; c.target = '_blank'; c.rel = 'noopener'; document.body.appendChild(c); }
-      c.textContent = 'World Demographic Atlas ↗'; c.href = A.shareURL(false);
+      c.textContent = A.BRAND + ' · ' + A.EXPLORER + ' ↗'; c.href = A.shareURL(false);
     } else if (c) c.remove();
   };
 })(window.A);

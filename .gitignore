@@ -3,3 +3,4 @@ node_modules/
 .venv/
 build/S.pkl
 build/world50_iso.json
+__pycache__/
