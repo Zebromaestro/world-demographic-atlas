@@ -1,0 +1,55 @@
+# SIPRI Top 100 arms-producing and military services companies, 2025 (released 7 Dec 2026)
+# Source: SIPRI Arms Industry Database, Dec. 2026, https://www.sipri.org/visualizations/2026/sipri-top-100-four-charts-arms-industry-revenues-2025
+# Constant 2025 US$ millions, rounded to $10m. Companies are counted under the country of their headquarters.
+# Excerpt only (top 25 + country totals summed from the 100 listed companies), used with attribution.
+#AGG country|companies|arms_revenue_2025
+United States|38|351820
+China|8|97970
+United Kingdom|6|56850
+Russia|2|45520
+France|4|30700
+Trans-European|3|27490
+Israel|3|19970
+Italy|2|19470
+Germany|4|19030
+Japan|6|17740
+South Korea|4|16330
+Türkiye|5|14490
+India|3|7980
+Sweden|1|7500
+Czechia|1|6080
+United Arab Emirates|1|4510
+Ukraine|1|4320
+Poland|1|4310
+Norway|2|3590
+Taiwan|1|3120
+Singapore|1|2910
+Spain|1|1700
+Canada|1|1550
+Finland|1|1180
+#TOP rank|company|country|arms_2025|arms_2024|change_pct|total_revenue_2025|arms_share
+1|Lockheed Martin Corp.|United States|68290|66410|2.8|75050|91
+2|RTX|United States|46070|44780|2.9|88600|52
+3|Rostec|Russia|40320|32530|23.9|53680|75
+4|BAE Systems|United Kingdom|37700|36010|4.7|39360|96
+5|Northrop Grumman Corp.|United States|37180|38880|-4.4|41950|89
+6|General Dynamics Corp.|United States|36560|34540|5.8|52550|70
+7|Boeing|United States|34170|31380|8.9|89460|38
+8|AVIC|China|21270|20330|4.6|85080|25
+9|CETC|China|20330|20330|0.0|58090|35
+10|L3Harris Technologies|United States|16400|16650|-1.5|21870|75
+11|Airbus|Trans-European|16070|14170|13.4|82820|19
+12|Leonardo|Italy|15620|14660|6.5|22000|71
+13|NORINCO|China|14860|13800|7.7|65950|23
+14|Thales|France|13800|12510|10.3|24970|55
+15|CSSC|China|13060|12340|5.8|50620|26
+16|Rheinmetall|Germany|11210|8780|27.7|11210|100
+17|HII|United States|11080|10560|4.9|12480|89
+18|CASC|China|10250|10240|0.1|34160|30
+19|Leidos|United States|9860|9620|2.5|17170|57
+20|Hanwha Group|South Korea|9190|7790|18.0|68900|13
+21|Amentum|United States|9130|8560|6.7|14390|63
+22|Booz Allen Hamilton|United States|7970|8020|-0.6|11220|71
+23|Rolls-Royce|United Kingdom|7890|7670|2.9|26410|30
+24|CASIC|China|7570|7030|7.7|23650|32
+25|Saab|Sweden|7500|6110|22.7|8060|93

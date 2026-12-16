@@ -1,0 +1,304 @@
+200|Bolivia|145||Popular Revolutionary Movement; MNR; +1|32||1946|46w 49 52 67|||
+201|Cambodia (Kampuchea)|811|France|Khmer Issarak|11|Cambodia|1946|46-53|||
+202|China|710||PLA|32||1946|46-49w|||
+203|Greece|350||DSE|32||1946|46-49w|||
+204|Indonesia|850|Netherlands|Indonesian People's Army|11|Indonesia|1945|46-49|||
+205|Iran|630||KDPI|31|Kurdistan|1946|46 66-68 79-80w 81 82w 83-88 90 93 96 16 18|Russia (Soviet Union)|242|
+206|Iran|630||Republic of Azerbaijan|41|Azerbaijan|1945|46|Russia (Soviet Union)||
+207|Israel|666|United Kingdom|IZL [Etzel]|11|Israel|1939|46|||
+208|Laos|812|France|Lao Issara|11|Laos|1946|46-53|||
+209|Philippines|840||Huk; CPP; +2|32||1946|46-54w 69-81 82-87w 88-89 90-91w 92-95 97 99-25||9253|141
+210|Russia (Soviet Union)|365||Forest Brothers|31|Estonia|1944|46-48|||
+211|Russia (Soviet Union)|365||LNPA; LTS(p)A|31|Latvia|1945|46|||
+212|Russia (Soviet Union)|365||BDPS|31|Lithuania|1946|46-47w 48|||
+213|Russia (Soviet Union)|365||UPA|31|Ukraine|1941|46-48w 49-50|||
+214|France, Thailand|220, 800|France|Thailand|21|Northern Cambodia|1946|46|||
+215|Albania, United Kingdom|200, 339|Albania|United Kingdom|21|Korfu Channel|1946|46|||
+216|Vietnam (North Vietnam)|816|France|Viet minh|11|Vietnam|1946|46-54w|||
+217|China|710||Taiwanese insurgents|31|Taiwan|1947|47w|||
+218|India, Pakistan|750, 770|India|Pakistan|21|Kashmir|1948|48w 64 65w 71w 84 87 89-92 94 96-3 13-20 25||3100|67
+219|Madagascar (Malagasy)|580|France|MDRM|11|Malagasy|1947|47w|||
+220|Paraguay|150||Opposition coalition (Febreristas; Liberals and Communists); +2|32||1947|47w 54 89||150|
+221|Myanmar (Burma)|775||KNUP; KNU; +2|31|Karen|1948|49-50w 51-54 55w 56-70 71w 72-82 83-84w 85-88 89w 90-91 92w 94-95 97-98 0-11 13 21-25||5629|151
+222|Myanmar (Burma)|775||CPB; CPB-RF; +6|32||1948|48-53w 54-67 68-80w 81 82w 83-85 86w 87 88w 90-92 94 13-15 17-19 21 22-25w||6685|1353
+223|Myanmar (Burma)|775||APLP; Mujahid Party; +7|31|Arakan|1948|48-61 64-78 91 94 16-20 22-25||2305|286
+224|Myanmar (Burma)|775||MFL-MUF; MPF; +2|31|Mon|1948|49-63 90 96||192|
+225|Costa Rica|94||National Liberation Army|32||1948|48w|||
+226|Hyderabad, India|750, 751|Hyderabad|India|21|Hyderabad|1948|48w|||
+227|India|750||CPI; CPI-ML; +4|32||1948|48-51w 69-71 91-94 96-25||7836|417
+228|Egypt, Iraq, Israel, Jordan, Lebanon, Syria|645, 651, 652, 660, 663, 666|Egypt; Iraq; +3|Israel|21|Palestine|1948|48w 49|||
+229|Malaysia|820|United Kingdom|CPM|11|Malaya|1948|48-49 50-53w 54-57|New Zealand; Australia||
+230|Yemen (North Yemen)|678||Opposition coalition; Royalists; +8|42||1948|48w 62-64w 65 66-67w 68-70 79-82 8 9w 10 11-12w 13 14-22w 23-25|Egypt;  Government of United States of America; United States of America;  Government of Bahrain; +9|64705|444
+231|Myanmar (Burma)|775||PNDF; KIO|31|Kachin|1949|49-50 61-71w 72-83 84w 85-92 11-19 21-25||2868|220
+232|China, Taiwan|710, 713|China|Taiwan|23|Taiwan strait|1949|49w 50 54w 58w|United States of America||
+233|Guatemala|90||Military faction (Guatemala); Forces of Carlos Castillo Armas; +5|32||1949|49 54 63 65-95||426|
+234|Israel|666||Palestinian insurgents; Non PLO groups; +11|31|Palestine|1948|49-81 82w 83-96 0-12 14w 18-19 21-22 23-25w|Syria;  Government of Yemen (North Yemen)|70125|14434
+235|North Korea, South Korea|731, 732|North Korea|South Korea|21|Korea|1949|49 50-53w|China; Russia (Soviet Union); Australia; Canada; +14||
+236|China|710||Tibet|31|Tibet|1950|50 56w 59w|||
+237|Indonesia|850||Republic of South Moluccas|31|South Moluccas|1950|50w|||
+238|United States of America|2|United States of America|Puerto Rican Nationalist Party|11|Puerto Rico|1950|50|||
+239|Egypt, United Kingdom|200, 651|Egypt|United Kingdom|21|Suez|1951|51-52|||
+240|Thailand|800||Military faction (navy); CPT|32||1951|51 74-82|||
+241|Kenya|501|United Kingdom|Mau Mau|11|Kenya|1952|52 53-56w|||
+242|Cuba|40||M-26-7; Cuban Revolutionary Council|42||1953|53 56-57 58w 61|United States of America||
+243|Indonesia|850||Darul Islam; Permesta Movement; +1|32||1953|53w 58-59w 60 61w|||
+244|Morocco|600|France|Istiqlal|11|Morocco|1953|53-56|||
+245|Tunisia|616|France|National Liberation Army|11|Tunisia|1953|53-56|||
+246|Algeria|615|France|FLN ; MNA|11|Algeria|1954|54 55-61w 62|||
+247|Argentina|160||Military faction (forces of Eduardo A. Lonardi Doucet); Military faction (forces of Samuel Toranzo Calderón); +3|32||1955|55 63 74-77|||
+248|Cyprus|352|United Kingdom|EOKA|11|Cyprus|1955|55-59|||
+249|South Vietnam|817||FNL|41|South Vietnam|1955|55-64w|United States of America||
+250|Hungary, Russia (Soviet Union)|310, 365|Hungary|Russia (Soviet Union)|22||1956|56w|||
+251|India|750||NNC; NSCN-IM|31|Nagaland|1955|56-59 61-68 92-97 0||401|
+252|Egypt, France, Israel, United Kingdom|200, 220, 651, 666|Egypt|France; Israel; +1|21|Suez|1956|56w|||
+253|Myanmar (Burma)|775||KNPP|31|Karenni|1957|57 87 92 96 5 21-25||950|73
+254|Cameroon|471|France|UPC|11|Cameroon|1957|57-59|||
+255|Honduras, Nicaragua|91, 93|Honduras|Nicaragua|21|Common Border|1957|57|||
+256|Mauritania, Morocco|435, 600|France|NLA|11|Morocco/Mauritania|1957|57-58|Spain||
+257|Mauritania, Morocco|435, 600|Spain|NLA|11|Morocco/Spanish territories|1957|57-58|France||
+258|Oman|698||State of Oman/Free Oman|41|Oman|1957|57|United Kingdom||
+259|Iraq|645||Military faction (free Officers Movement); Military faction (forces of Abdul Wahab al-Shawaf); +7|42||1958|58-59 63w 82-84 87 91-96 4-9w 10-12 13-17w 18-25|Albania; Australia; Azerbaijan; Bulgaria; +37|69416|77
+260|Lebanon|660||Independent Nasserite Movement; NSF; +6|42||1958|58w 75 76w 82-83 84w 85-86 89-90|France; United States of America;  Government of Syria; Syria|1411|
+261|Malaysia|820||CPM|32||1957|58-60 74-75 81|Australia; New Zealand; United Kingdom||
+262|Laos|812||Pathet Lao; Neutralists; +1|42||1959|59-61w 63-73w 89-90|Thailand; South Vietnam; United States of America; Vietnam (North Vietnam)|279|
+263|Angola|540|Portugal|FNLA; MPLA; +1|11|Angola|1961|61-62w 63-74|||
+264|Myanmar (Burma)|775||NSH; SSIA; +9|31|Shan|1959|59-63 64-70w 72-73 76-88 93-2 5-11 13 15||1980|
+265|DR Congo (Zaire)|490||State of Katanga; Kata Katanga|41|Katanga|1961|61-62 13-14 20|Malawi; South Africa; Tanzania|208|
+266|DR Congo (Zaire)|490||Independent Mining State of South Kasai|31|South Kasai|1960|60-62|||
+267|Ethiopia|530||Military faction (forces of Mengistu Neway); EPRP; +7|42||1960|60 76w 77-79 80-85w 86 87-91w 20-22w|Eritrea;  Government of Eritrea|349513|
+268|Ethiopia, Somalia|520, 530|Ethiopia|Somalia|21|Ogaden|1964|64 77-78w 80|Cuba; South Yemen||
+269|Nepal|790||NC; CPN-M|32||1960|60-62 96-1 2-5w 6||9915|
+270|France|220||OAS|32||1961|61-62w|||
+271|Iraq|645||KDP; PUK; +1|31|Kurdistan|1945|61-63w 64 65-66w 67-68 69w 70 73 74-75w 76-87 88w 89-90 91w 92 95-96||2035|
+272|France, Tunisia|220, 616|France|Tunisia|21|Bizerte|1961|61w|||
+273|Brunei|835|United Kingdom|North Kalimantan Liberation Army|11|North Borneo|1962|62|||
+274|China, India|710, 750|China|India|21|Aksai Chin, Arunachal Pradesh|1959|62w 67 20||25|
+275|Ethiopia|530||ELF; EPLF|31|Eritrea|1961|64-74 75-79w 80-81 82-85w 86 87-91w|South Yemen|43470|
+276|Indonesia, Netherlands|210, 850|Indonesia|Netherlands|21|West New Guinea|1962|62|||
+277|Venezuela|101||Military faction (navy); Bandera Roja; +1|32||1962|62 82 92||144|
+278|Algeria, Morocco|600, 615|Algeria|Morocco|21|Common Border|1963|63|||
+279|Guinea-Bissau|404|Portugal|PAIGC|11|Guinea-Bissau|1963|63-73|||
+280|Malaysia|820||CCO|41|North Borneo|1963|63-66|United Kingdom||
+281|Indonesia, Malaysia|820, 850|Indonesia|Malaysia|21|North Borneo|1962|63-66|United Kingdom||
+282|Sudan|625||SSLM|31|Southern Sudan|1963|63-72w|||
+283|DR Congo (Zaire)|490||CNL; Military Faction (Forces of Jean Schramme); +19|42||1964|64-65w 67 77-78 96-0w 1 5-8 11-12 13w 14 16 17w 18-24 25w|Morocco; Uganda; Rwanda; Angola; +17|28413|4428
+284|Gabon|481||Military faction (forces loyal to Léon M'Ba)|42||1964|64|France||
+285|Mozambique|541|Portugal|Frelimo|11|Mozambique|1964|64-71 72-73w 74|||
+286|South Yemen|680|United Kingdom|FLOSY|11|Aden/South Yemen|1964|64-67|||
+287|Burundi|516||Military faction (forces loyal to Gervais Nyangoma); Palipehutu; +8|42||1965|65 91-92 94-96 97w 98-99 0-2w 3-6 8 14-15 19-24|DR Congo (Zaire)|11481|
+288|Chad|483||Frolinat; First Liberation Army; +25|32||1966|66-72 76-77 78-80w 81-84 86 87w 89 90w 91-94 97-99 0w 1-3 5 6w 7-10 18 20-21 23|France; Libya; DR Congo (Zaire)|8151|
+289|Colombia|100||FARC; ELN; +6|32||1964|64-84 85w 86-91 92w 93 94w 95 96w 97-98 99-5w 6-25||25863|298
+290|Dominican Republic|42||Military faction (constitutionalists)|32||1965|65|||
+291|Indonesia|850||OPM|31|West Papua|1965|65 67-69 76-78w 81w 84 18-25||411|104
+292|Peru|135||ELN; MIR; +2|32||1963|65 82 83-85w 86-87 88-92w 93-99 7-10||6632|
+293|South Vietnam, Vietnam (North Vietnam)|816, 817|South Vietnam|Vietnam (North Vietnam)|21|South Vietnam|1965|65-75w|Australia; New Zealand; South Korea; United States of America; +3||
+294|Cambodia (Kampuchea), Thailand|800, 811|Cambodia (Kampuchea)|Thailand|21|Common Border|1975|77-78 11 25||281|252
+295|Ghana|452||NLC; Military faction (forces of Jerry John Rawlings); +1|32||1966|66 81 83|||
+296|India|750||MNF|31|Mizoram|1966|66-68|||
+297|Nigeria|475||Military faction (forces of Patrick Nzeogwu); JAS|42||1966|66 9 11-12 13-15w 16 17w 18-25|Chad; Niger; Cameroon|14600|195
+298|South Africa|560||SWAPO|31|Namibia|1966|66-77 78w 79 80-83w 84-85 86-88w 89||361|
+299|Syria|652||Military faction (forces loyal to Nureddin Atassi and Youssef Zeayen); Muslim Brotherhood; +2|32||1966|66 79-81 82w 11-20w 21-22 23-24w 25|Iran; Russia (Soviet Union); Turkey|287894|500
+300|Cambodia (Kampuchea)|811||KR; KNUFNS; +4|32||1967|67w 68-69 70-75w 78w 79-98|South Vietnam; United States of America; Vietnam (North Vietnam);  Government of Laos; +1|4311|
+301|Israel, Jordan|663, 666|Israel|Jordan|21|West Bank|1967|67w|||
+302|Israel, Syria|652, 666|Israel|Syria|21|Golan Heights|1967|67w 73w 25||35|35
+303|Nigeria|475||Republic of Biafra; IPOB|31|Biafra|1967|67-70w 21-25|Cameroon|574|48
+304|China, Myanmar (Burma)|710, 775|China|Myanmar (Burma)|21|Common Border|1969|69|||
+305|China, Russia (Soviet Union)|365, 710|China|Russia (Soviet Union)|21|Ussuri river|1969|69|||
+306|El Salvador, Honduras|91, 92|El Salvador|Honduras|21|Common Border|1969|69w|||
+307|Guinea|438||RFDG|32||2000|0-1||649|
+308|Philippines|840||MIM; MNLF; +8|31|Mindanao|1970|70-77 78w 79-80 81w 82-90 93-99 0w 1-20|Malaysia|8314|
+309|Sudan|625||Sudanese Communist Party; National Front; +15|32||1971|71 76 83-92w 93-94 95-4w 5 6w 7-9 10-12w 13-14 15-16w 17-18 20-22 23-25w| Government of Chad;  Government of South Sudan|78146|12269
+310|Madagascar (Malagasy)|580||Monima |32||1971|71|||
+311|Morocco|600||Military faction (forces of Mohamed Madbouh)|32||1971|71|||
+312|Pakistan|770||Mukti Bahini|31|East Pakistan|1971|71w|||
+313|Sri Lanka|780||JVP|32||1971|71w 89-90||449|
+314|Uganda|500||Military faction (forces of Idi Amin); Kikosi Maalum; +15|42||1971|71-72 74 79-80 81-89w 90-92 94-95 96w 97-1 2w 3 4w 5-11 13-17|Libya; Tanzania; Sudan; DR Congo (Zaire); +4|13286|
+315|United Kingdom|200||PIRA; RIRA|31|Northern Ireland|1970|71-91 98||137|
+316|El Salvador|92||Military faction (forces of Benjamin Mejia); ERP; +2|32||1972|72 79-80 81-89w 90-91||5861|
+317|Oman|698||PFLO|42||1968|69-75|United Kingdom; Iran; South Yemen; Jordan||
+318|Zimbabwe (Rhodesia)|552||ZAPU; ZANU; +1|32||1966|67-68 73-75 76-79w|South Africa||
+319|Uruguay|165||MLN/Tupamaros|32||1970|72|||
+320|South Yemen, Yemen (North Yemen)|678, 680|South Yemen|Yemen (North Yemen)|23|Common border|1972|72 79|||
+321|Chile|155||Military faction (forces of Augusto Pinochet; Toribio Merino and Leigh Guzman) |32||1973|73|||
+322|Bangladesh|771||PCJSS|31|Chittagong Hill Tracts|1975|75-91||96|
+323|Cyprus, Turkey|352, 640|Cyprus|Turkey|21|Northern Cyprus|1974|74w|||
+324|Iran, Iraq|630, 645|Iran|Iraq|23|Various|1972|74 80-88w|||
+325|Pakistan|770||BLF; BLA; +4|31|Balochistan|1973|74w 75-77 4 6-9 11-16 19-25||2494|526
+326|Eritrea|531||EIJM - AS|32||1993|97 99 3||113|
+327|Angola|540||FNLA; UNITA|42||1975|75-90w 91 92-94w 95 98-1w 2|Cuba; DR Congo (Zaire); South Africa;  Government of South Africa; +1|30241|
+328|Cambodia (Kampuchea), Vietnam (North Vietnam)|811, 816|Cambodia (Kampuchea)|Vietnam (North Vietnam)|21|Common Border|1975|75-77|||
+329|Ethiopia|530||Ogaden Liberation Front; WSLF; +2|31|Ogaden|1964|64 76 77-78w 79-83 93-94 96 98-16|Cuba; South Yemen; Somalia|1533|
+330|Indonesia|850||CNRT|31|East Timor|1975|75-78w 79-88 92 97-99||219|
+331|Morocco|600||POLISARIO|31|Sahrawi Arab Democratic Republic (Wester|1975|75-78 79-80w 81-89|Algeria|207|
+332|Mozambique|541||Renamo; ASWJ; +1|32||1977|77-80 81-91w 92 13-14 16 18-19 25|Zimbabwe (Rhodesia); Tanzania|5152|51
+333|Afghanistan|700||PDPA; Jam'iyyat-i Islami-yi Afghanistan; +15|42||1975|78-1w 2-4 5-21w 22-25|Russia (Soviet Union); Iran; Australia; Denmark; +52|286205|25
+334|China, Vietnam (North Vietnam)|710, 816|China|Vietnam (North Vietnam)|21|Various|1974|74 78 79w 80-81 83-84 86-88|||
+335|India|750||TNV; ATTF; +2|31|Tripura|1979|79-88 92 97 99-4||324|
+336|Nicaragua|93||FSLN; Contras|32||1974|77 78-79w 82 83-88w 89-90||565|
+337|Somalia|520||SSDF; SNM; +7|42||1982|82-84 86-87 88w 89 90-92w 93-96 1-2 6 7-12w 13 14-25w|Ethiopia; Eritrea; Kenya; Burundi; +8|52233|2989
+338|Iran|630||MEK; PJAK; +2|32||1972|79-80 81-82w 86-88 91 93 97 99-1 5-11 18-21 23-25||1410|52
+339|Iran|630||APCO|31|Arabistan|1979|79-80|||
+340|Saudi Arabia|670||JSM|32||1979|79|||
+341|Liberia|450||Military faction (forces of Samuel Doe); NPFL; +3|32||1980|80 89-90 0-2 3w||3051|
+342|Spain|230||ETA|31|Basque|1968|78-82 85-87 91||45|
+343|Tunisia|616||Résistance Armée Tunisienne; AQIM; +1|32||1980|80 13-15||138|
+344|Gambia|420||NRC|42||1981|81|Senegal||
+345|South Africa|560||ANC|32||1978|81-83 85-88|||
+346|Argentina, United Kingdom|160, 200|Argentina|United Kingdom|21|Malvinas/Falkland Islands|1982|82|||
+347|India|750||PLA; UNLF; +2|31|Manipur|1979|82-88 93-96 98-0 3-9||666|
+348|Kenya|501||Military faction (forces of Hezekiah Ochuka)|32||1982|82|||
+349|Chad, Nigeria|475, 483|Chad|Nigeria|21|Lake Chad|1983|83|||
+350|Grenada, United States of America|2, 55|Grenada|United States of America|22||1983|83|||
+351|India|750||Sikh insurgents|31|Punjab/Khalistan|1981|83-87 88w 89 90-92w 93||8165|
+352|Sri Lanka|780||LTTE; TELO; +1|31|Eelam|1975|84-86 87w 88-89 90-93w 94 95-1w 3 5 6-9w||60785|
+353|Cameroon|471||UPC; Military faction (forces of Ibrahim Saleh); +1|42||1960|60w 61 84 15-17 20 22-25|France; Chad|1087|45
+354|Turkey|640||PKK|31|Kurdistan|1983|84-91 92-99w 0-13 15 16w 17-25||36182|55
+355|Burkina Faso, Mali|432, 439|Burkina Faso|Mali|21|Agacher Strip|1985|85|||
+356|Laos, Thailand|800, 812|Laos|Thailand|21|Common Border|1982|86-88|||
+357|Suriname|115||SLA|32||1986|87|||
+358|Togo|461||MTD; JNIM|32||1986|86 22-25||178|69
+359|South Yemen|680||YSP - AFI|32||1986|86w|||
+360|Burkina Faso|439||Popular Front; JNIM|42||1987|87 18-21 22-25w|Mali; France; Chad; Ghana; +3|12290|2939
+361|Chad, Libya|483, 620|Chad|Libya|21|Aozou strip|1987|87w|||
+362|Comoros|581||Presidential guard|32||1989|89||29|
+363|Ethiopia|530||ALF; ARDUF|31|Afar|1975|75-76 96||25|
+364|India|750||Kashmir insurgents|31|Kashmir|1984|90-99 0w 1 2-5w 6-25||20197|93
+365|India|750||ULFA|31|Assam|1983|90 94-10||1135|
+366|Indonesia|850||GAM|31|Aceh|1989|90-91 99-5||3363|
+367|Panama|95||Military faction (forces of Moisés Giroldi) |32||1989|89||77|
+368|Panama, United States of America|2, 95|Panama|United States of America|22||1989|89||843|
+369|Papua New Guinea|910||BRA|31|Bougainville|1989|90 92-96||257|
+370|Romania|360||Military faction (forces of Nicolae Ceausescu); NSF|32||1989|89||249|
+371|Iraq, Kuwait|645, 690|Iraq|Kuwait|21|Kuwait|1990|90-91w|Argentina; Australia; Bahrain; Bangladesh; +26|22848|
+372|Mali|432||MPA; FPLA; +3|41|Azawad|1990|90-91 94 7-9 12 14-15|Armenia; Austria; Bangladesh; Belgium; +50|1091|
+373|Niger|436||CRA|31|Air and Azawad|1994|94||50|
+374|Rwanda|517||FPR; ALiR; +3|32||1990|90w 91-93 94w 96 97-98w 99-0 1w 2 9w 10-12 16 19-20 22-25|DR Congo (Zaire)|11489|60
+375|Senegal|433||MFDC|31|Casamance|1988|90 92-93 95 97-98 0 3 11||1340|
+376|Russia (Soviet Union)|365||Republic of Armenia|31|Nagorno-Karabakh|1990|90-91||269|
+377|Russia (Soviet Union)|365||APF|31|Azerbaijan|1990|90||143|
+378|Trinidad and Tobago|52||Jamaat al-Muslimeen|32||1990|90||39|
+379|Djibouti|522||FRUD; FRUD-C|32||1991|91-94 99||286|
+380|Georgia|372||National Guard and Mkhedrioni; Zviadists|32||1991|91-93||275|
+381|Haiti|41||Military faction (forces of Himmler Rebu and Guy Francois) ; Military faction (forces of Raoul Cédras) ; +3|42||1989|89 91 4 24 25w|Bahamas; Belize; El Salvador; Guatemala; +2|1843|1211
+382|Sierra Leone|451||RUF; AFRC; +2|32||1991|91-94 95w 96-97 98-99w 0-1|Guinea; Nigeria;  Government of Guinea; Ghana; +2|11473|
+383|Turkey|640||DHKP-C; TKP-ML; +3|32||1987|91-93 0 5 16||636|
+384|Serbia (Yugoslavia)|345||Republic of Slovenia|31|Slovenia|1991|91||64|
+385|Serbia (Yugoslavia)|345||Croatian irregulars; Republic of Croatia|31|Croatia|1991|91w 92||3111|
+386|Algeria|615||Takfir wa'l Hijra; AIS; +3|32||1985|91-93 94-99w 0-18 20|Chad; Mali; Niger|18913|
+387|Angola|540||FLEC-R; FLEC-FAC; +1|31|Cabinda|1989|91-92 94-98 2-4 7 9 16-17 19-20 22 24-25||561|25
+388|Azerbaijan|373||Republic of Artsakh|41|Artsakh (Nagorno-Karabakh)|1991|91 92-94w 97-98 5 8 12 14-17 20w 21-23|Armenia; Turkey|13666|
+389|Bosnia-Herzegovina|346||Serbian irregulars; Serbian Republic of Bosnia-Herzegovina|31|Serb|1992|92-95w|Serbia (Yugoslavia)|34716|
+390|Croatia|344||Serbian Republic of Krajina; Serbian irregulars|41|Serb|1992|92w 93-94 95w|Serbia (Yugoslavia)|5670|
+391|Egypt|651||al-Gama'a al-Islamiyya; Ansar Bayt al-Maqdis; +2|32||1981|93-98 14 17-19||980|
+392|Georgia|372||Republic of Abkhazia|31|Abkhazia|1992|92 93w||2177|
+393|Georgia|372||Republic of South Ossetia|41|South Ossetia|1992|92 4 8|Russia (Soviet Union)|782|
+394|Moldova|359||PMR|31|Dniestr|1992|92||585|
+395|Tajikistan|702||PFT; UTO; +3|32||1992|92-93w 94-95 96w 97-98 0 10-11| Government of Uzbekistan; Russia (Soviet Union); Uzbekistan|9123|
+396|Azerbaijan|373||Military faction (forces of Suret Husseinov); OPON Forces|32||1992|93 95||104|
+397|Bosnia-Herzegovina|346||Autonomous Province of Western Bosnia|31|Bihaca Krajina|1992|93 94w 95||2104|
+398|Bosnia-Herzegovina|346||Croatian Republic of Bosnia-Herzegovina; Croatian irregulars|31|Croat|1992|92 93w 94|Croatia|8707|
+399|Russia (Soviet Union)|365||Parliamentary Forces; LSR; +2|32||1991|93 23-24||270|
+400|Mexico|70||EZLN; EPR|32||1994|94 96||182|
+401|Russia (Soviet Union)|365||Chechen Republic of Ichkeria|31|Chechnya|1994|94 95-96w 99-0w 1 2w 3 4w 5-7||18178|
+402|Yemen (North Yemen)|678||Democratic Republic of Yemen; STC|31|South Yemen|1994|94w 25||1514|25
+403|Ecuador, Peru|130, 135|Ecuador|Peru|21|Cordillera del Condor|1995|95||99|
+404|Pakistan|770||MQM; TTP; +7|32||1990|90 94-96 7 8-15w 16-23 24-25w|Afghanistan|34517|2511
+405|Cameroon, Nigeria|471, 475|Cameroon|Nigeria|21|Bakassi|1994|96||56|
+406|Niger|436||FDR|31|Eastern Niger|1995|95||34|
+407|Comoros|581||MPA/Republic of Anjouan|31|Anjouan|1997|97||56|
+408|Congo|484||Ninjas; Cobras; +2|32||1993|93 97-98w 99 2 16| Government of Angola; Chad; Angola|14224|
+409|Eritrea, Ethiopia|530, 531|Eritrea|Ethiopia|21|Common border|1998|98-0w 16||98217|
+410|Guinea-Bissau|404||Military Junta for the Consolidation of Democracy; Peace and Justice|42||1998|98-99|Guinea; Senegal|704|
+411|Lesotho|570||Military faction (Lesotho)|42||1998|98|Botswana; South Africa|78|
+412|Serbia (Yugoslavia)|345||UCK|41|Kosovo|1996|98-99w|Belgium; Canada; Czech Republic; Denmark; +15|2639|
+413|Ethiopia|530||OLF; OLA|41|Oromiya|1974|77-78 80 81w 83-92 94-95 98-13 15-16 19-25|Cuba; Kenya|4888|477
+414|Russia (Soviet Union)|365||Wahhabi movement of the Buinaksk district|31|Dagestan|1999|99||85|
+415|Uzbekistan|704||IMU; JIG|32||1999|99-0 4|Kyrgyzstan|575|
+416|Central African Republic|482||Military faction (forces of André Kolingba); Forces of Francois Bozize; +7|42||2001|1-2 6 9-14 17-25|Libya; France; Chad;  Government of South Africa; +64|3457|197
+417|North Macedonia|343||UCK|32||2000|1||72|
+418|United States of America|2||al-Qaida |42||2001|1w 2-17 19|Australia; Canada; France; Germany; +24|5515|
+419|Ivory Coast|437||MPCI; MPIGO; +3|32||2002|2-4 11||946|
+420|Australia, Iraq, United Kingdom, United States of America|2, 200, 645, 900|Australia; United Kingdom; +1|Iraq|22||2003|3w||7927|
+421|India|750||NDFB; NDFB - RD; +2|31|Bodoland|1989|89-90 94 96-99 1-4 9-10 13-14||710|
+422|Myanmar (Burma)|775||UWSA|31|Wa|1997|97||130|
+423|Thailand|800||Patani insurgents|31|Patani|1965|3-25||2133|36
+424|Nigeria|475||Ahlul Sunnah Jamaa|31|Northern Nigeria|2003|4||84|
+425|Nigeria|475||NDPVF|31|Niger Delta|2004|4||67|
+426|Israel|666||Hezbollah|31|Southern Lebanon|1986|90-0 6w 23 24w 25||6823|337
+427|Tanzania, Uganda|500, 510|Tanzania|Uganda|21|Kagera Salient|1978|78|||
+428|Mauritania|435||POLISARIO|31|Sahrawi Arab Democratic Republic (Wester|1975|75-78|||
+429|DR Congo (Zaire)|490||BDK|41|Kongo Kingdom|1998|7-8 17 20|Malawi; South Africa; Tanzania|516|
+430|Niger|436||FLAA; UFRA; +2|42||1991|91-92 97 7-8 21-25|Burkina Faso; Chad; France; United States of America; +1|1155|167
+431|Afghanistan, Russia (Soviet Union)|365, 700|Afghanistan|Russia (Soviet Union)|22||1979|79|||
+432|Russia (Soviet Union)|365||Forces of the Caucasus Emirate|31|Caucasus Emirate|2007|7-15||2948|
+434|India|750||PULF|31|Islamic State|2000|8||25|
+435|Djibouti, Eritrea|522, 531|Djibouti|Eritrea|21|Common border|2008|8||35|
+436|Ethiopia|530||SALF|41|Arssi, Bale & Sidamo|1977|77-80|Cuba||
+437|Ethiopia|530||SLM|31|Sidamaland|1981|81w 83|||
+439|Myanmar (Burma)|775||MNDAA|31|Kokang|2009|9 14-15 17 21 23-24||710|
+440|Myanmar (Burma)|775||LNUP|31|Lahu|1973|73-82|||
+442|Mauritania|435||AQIM|42||2008|10|France|29|
+11342|India|750||GNLA|31|Garoland|1997|12 14||53|
+11343|Egypt, Israel|651, 666|Egypt|Israel|21|Suez/Sinai|1967|67w 69-70 73w|||
+11344|Sudan|625||Republic of South Sudan|31|Abyei|2011|11||145|
+11345|South Sudan|626||SSDM/A; SSLM/A; +4|32||2011|11-13 14w 15-21 25|Uganda|5822|282
+11346|Libya|620||Forces of Muammar Gaddafi; NTC; +5|42||2011|11w 13-15 17 19w 20| Government of Zimbabwe (Rhodesia); Sudan; United Arab Emirates; Turkey|6787|
+11347|Mali|432||AQIM; Ansar Dine; +5|42||2009|9 12-21 22w 23-24 25w|Burkina Faso; Niger; Russia (Soviet Union); Bangladesh; +70|7397|1086
+11348|South Sudan, Sudan|625, 626|South Sudan|Sudan|21|Common border|2012|12||367|
+11349|China|710||ETIM|31|East Turkestan
+|1990|8||36|
+11350|Bangladesh|771||PBCP; PBCP-J|32||1994|5-6||119|
+11447|Ethiopia|530||IGLF|31|Hararghe|1991|91||100|
+11475|Myanmar (Burma)|775||NSCN-K|31|Nagaland|1991|91 95 0-1 5-7||633|
+11487|Malaysia|820||Sultanate of Sulu|31|Sabah|2013|13||70|
+11639|Afghanistan, Pakistan|700, 770|Afghanistan|Pakistan|21|Durand line|2005|24-25||239|178
+11884|Hyderabad|751||CPI|32||1947|47-48w|||
+13042|Syria|652||PYD|31|Rojava Kurdistan|2011|12-15||260|
+13219|Ukraine|369||Maidan|32||2014|14||88|
+13243|Russia (Soviet Union), Ukraine|365, 369|Russia (Soviet Union)|Ukraine|23|Crimea|2014|22-25w|North Korea|372588|94741
+13246|Ukraine|369||DPR|41|Donetsk|2014|14w|Russia (Soviet Union)|2277|
+13247|Ukraine|369||LPR|41|Lugansk|2014|14w|Russia (Soviet Union)|1072|
+13306|Ukraine|369||United Armed Forces of Novorossiya; DPR; +1|41|Novorossiya|2014|14-15w 16-22|Russia (Soviet Union)|5515|
+13324|Kyrgyzstan, Tajikistan|702, 703|Kyrgyzstan|Tajikistan|21|Common Border|2014|21-22||206|
+13588|Russia (Soviet Union)|365||IS|31|Islamic State|2015|15-20 24||316|
+13604|Syria|652||IS|41|Islamic State|2013|13-18w 19 20w 21-25|Iran; Russia (Soviet Union); United States of America|50054|29
+13611|Mali|432||FLM|31|Macina Empire|2015|15||44|
+13637|Afghanistan|700||IS|31|Islamic State|2015|15 16-19w 20-25|United States of America; Pakistan|10694|56
+13638|Cameroon|471||IS|41|Islamic State|2015|15-16 19 21 23 25|Chad; Nigeria|784|62
+13639|Niger|436||IS|41|Islamic State|2015|15-25|Chad; Nigeria; France; United States of America; +2|3513|535
+13640|Chad|483||IS|31|Islamic State|2015|15 17-22||814|
+13641|Nigeria|475||IS|41|Islamic State|2015|15-16w 17-18 19-25w|Cameroon; Chad; Niger; United States of America|15594|1662
+13645|Yemen (North Yemen)|678||IS|31|Islamic State|2015|15 17 20||342|
+13646|Kenya|501||Al-Shabaab|31|Northeastern Province and Coast|2015|15-25|United States of America|842|44
+13648|Egypt|651||IS|31|Islamic State|2005|15-22||3627|
+13653|India|750||UNLFW|31|Western South East Asia|2015|15-18 25||301|27
+13674|Bangladesh|771||IS|31|Islamic State|2015|16-17||88|
+13675|Lebanon|660||IS|31|Islamic State|2014|14-15 17||272|
+13692|Afghanistan, United Kingdom, United States of America|2, 200, 700|Afghanistan|United Kingdom; United States of America|22||2001|1w||1397|
+13694|Libya|620||IS|41|Islamic State|2015|15 16w 17-19|United States of America|1979|
+13721|Algeria|615||IS|31|Islamic State|2014|15||26|
+13809|Syria|652||SDF|43|Rojava Kurdistan|2015|16 18 23-25|Turkey|476|171
+13840|Burkina Faso|439||IS|41|Islamic State|2017|19-25|France; Chad; Mali; Niger|1782|92
+13886|Jordan|663||IS|31|Islamic State|2016|16||34|
+13902|Turkey|640||IS|31|Islamic State|2015|15 16w 17||1883|
+13936|Pakistan|770||IS|31|Islamic State|2016|16-19 21-23 25||423|54
+14074|Somalia|520||Republic of Somaliland|31|Somaliland|2016|18||121|
+14113|Mali|432||IS|41|Islamic State|2017|17-25|Armenia; Austria; Bangladesh; Belgium; +65|1342|189
+14129|Cameroon|471||Ambazonia insurgents|31|Ambazonia|2017|17-25||3136|133
+14197|Somalia|520||IS|41|Islamic State|2018|19-21 25|United States of America|233|106
+14268|Iran|630||IS|31|Islamic State|2016|17||27|
+14275|Philippines|840||IS|31|Islamic State|2016|16 17w 18-24||2168|
+14333|Tunisia|616||IS|31|Islamic State|2015|16||71|
+14609|Iran, Israel|630, 666|Iran|Israel|22||2017|18-24 25w|United States of America|2863|1222
+14692|DR Congo (Zaire)|490||IS|41|Islamic State|2017|17-25|Malawi; South Africa; Tanzania; Kenya; +7|3517|36
+14845|Mozambique|541||IS|41|Islamic State|2019|19-25|Angola; Botswana; DR Congo (Zaire); Lesotho; +5|2950|245
+14935|Ethiopia|530||Military faction (forces of Asaminew Tsige)|31|Amhara|2019|19||27|
+15183|Tanzania|510||IS|31|Islamic State|2020|20||25|
+15256|Benin|434||JNIM|32||2020|22-25||284|149
+15283|Central African Republic|482||FPRC; MPC|41|Logone|2015|15 23|Bangladesh; Benin; Bhutan; Bolivia; +49|58|
+15438|Uganda|500||IS|31|Islamic State|2021|22||25|
+16038|Mali|432||FLA|43|Azawad|2023|23-25|Burkina Faso; Russia (Soviet Union)|375|82
+16069|Ethiopia|530||Fano|33|Amhara|2023|23-25w||7281|3835
+16099|United Kingdom, United States of America, Yemen (North Yemen)|2, 200, 678|United Kingdom; United States of America|Yemen (North Yemen)|21|Red Sea, Bab al Mandab and Gulf of Aden|2023|24-25|Australia; Bahrain; Canada; Netherlands; +4|911|781
+16292|Tajikistan|702||IS|31|Islamic State|2018|18-19||101|
+16470|Israel, Yemen (North Yemen)|666, 678|Israel|Yemen (North Yemen)|22||2024|25||164|164

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../" data-explorer="Military &amp; Security" data-compare-key="wnm-compare" data-compare-default="USA,CHN,RUS,IND,GBR,FRA" data-v="3ce41da9">
+<head>
+<meta charset="utf-8">
+<title>Military &amp; Security · World in Numbers</title>
+<meta name="description" content="An open explorer of the world's armed forces: military spending since 1960, air forces, navies, submarines and carriers, nuclear weapons, strategic technologies, arms industry, shipbuilding, critical minerals, intelligence agencies, alliances and conflict since 1946. Every value labelled and sourced.">
+<meta name="claude:search" content="An interactive military and security explorer: a world map with a time slider, country profiles, comparisons, rankings with an adjustable power score, and pages on forces (air, sea, land), strategic technology (nuclear weapons, nuclear submarines, carriers, stealth fighters, space), budgets (SIPRI and NATO), industry and grey-zone capacity (arms companies, arms trade, shipbuilding, merchant fleets, ports, critical minerals), intelligence agencies and conflict since 1946. Every value is labelled as official data, expert estimate or model result, and every source is cited.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/app.css?v=3a6ab04b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2714%27 fill=%27%230b3a4f%27/%3E%3Cpath d=%27M16 7l8 3v6c0 5-3.5 8-8 9.5C11.5 24 8 21 8 16v-6z%27 stroke=%27%23fff%27 stroke-width=%272.2%27 fill=%27none%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <a class="brand" href="../" aria-label="World in Numbers: choose an explorer">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8.5l6.5 2.4v4.8c0 4-2.8 6.5-6.5 7.8-3.7-1.3-6.5-3.8-6.5-7.8v-4.8z" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <span class="bname"><small>World in Numbers</small>Military &amp; Security</span>
+      <svg class="swcaret" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </a>
+    <nav class="nav scroll" id="nav">
+      <a href="#explore">Map</a>
+      <a href="#country-usa">Profiles</a>
+      <a href="#compare">Compare</a>
+      <a href="#rankings">Rankings</a>
+      <a href="#forces">Forces</a>
+      <a href="#tech">Technology</a>
+      <a href="#budgets">Budgets</a>
+      <a href="#industry">Industry</a>
+      <a href="#intel">Intelligence</a>
+      <a href="#conflict">Conflict</a>
+      <a href="#sources">Sources</a>
+    </nav>
+    <button id="share" class="sharebtn" type="button" aria-label="Share or embed this view"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8 11.5l4-4M7 8.5L5.2 10.3a3 3 0 004.2 4.2l1.8-1.8M13 11.5l1.8-1.8a3 3 0 00-4.2-4.2L8.8 7.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Share</span></button>
+    <div class="search" id="search">
+      <label class="sr" for="q">Find a country</label>
+      <input id="q" type="search" placeholder="Search" aria-label="Find a country" autocomplete="off" spellcheck="false">
+      <ul id="qlist" class="qlist" role="listbox" hidden></ul>
+    </div>
+  </div>
+</header>
+
+<div id="loading" class="loading" role="status">
+  <p>Loading the explorer: <span id="loadmsg">world map and indicators</span></p>
+  <div class="bar"><i id="loadbar"></i></div>
+</div>
+
+<main id="app">
+  <section id="v-explore" class="view" hidden></section>
+  <section id="v-country" class="view" hidden></section>
+  <section id="v-compare" class="view" hidden></section>
+  <section id="v-rankings" class="view" hidden></section>
+  <section id="v-forces" class="view" hidden></section>
+  <section id="v-tech" class="view" hidden></section>
+  <section id="v-budgets" class="view" hidden></section>
+  <section id="v-industry" class="view" hidden></section>
+  <section id="v-intel" class="view" hidden></section>
+  <section id="v-conflict" class="view" hidden></section>
+  <section id="v-sources" class="view" hidden></section>
+</main>
+
+<footer class="foot band">
+  <div class="wrap">
+    <p><strong>World in Numbers · Military &amp; Security.</strong> Also explore <a href="../demographics/">Demographics</a> and <a href="../economics/">Economics</a>, or see <a href="../">all explorers</a>. Built only from free, public data: SIPRI (via the World Bank), the IISS Military Balance and other compilations (via Wikipedia), FlightGlobal World Air Forces 2027, the Federation of American Scientists, NATO, UCDP, UNCTAD, the US Geological Survey and the final edition of the CIA World Factbook. Counts of weapons say nothing about training, readiness or quality, and the explorer does not predict who would win a war.</p>
+    <p class="legend-tiers"><span class="tier obs">Official data</span> published by governments or international organisations, or measured from public records (SIPRI, NATO, UNCTAD, USGS). <span class="tier est">Expert estimate</span> counts and estimates by specialists from open sources (IISS, FlightGlobal, FAS, UCDP), which can differ between publications. <span class="tier mod">Model result</span> this site's own calculations, such as the power score. Every chart and map can be downloaded as an image or CSV, and every view has a shareable link. <a href="#sources">Sources and methods</a> · <a href="https://github.com/Zebromaestro/world-demographic-atlas" target="_blank" rel="noopener">Open-source code on GitHub</a></p>
+  </div>
+</footer>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+
+<script src="../js/d3.min.js?v=f2094bbf"></script>
+<script src="../js/topojson-client.min.js?v=25cd02ae"></script>
+<script src="../js/core.js?v=c6b4da33"></script>
+<script src="../js/switcher.js?v=69c54d56"></script>
+<script src="../js/share.js?v=54d88792"></script>
+<script src="../js/charts.js?v=9e1d1e53"></script>
+<script src="../js/mil/common.js?v=89d0fdbf"></script>
+<script src="../js/mil/map.js?v=a1c86231"></script>
+<script src="../js/mil/country.js?v=659c71b0"></script>
+<script src="../js/mil/compare.js?v=152ffdb2"></script>
+<script src="../js/mil/pages.js?v=d0b513d0"></script>
+<script src="../js/mil/main.js?v=5644e233"></script>
+</body>
+</html>
