@@ -44,7 +44,7 @@
     });
     const root = document.getElementById('v-' + v);
     const key = v + ':' + (arg || '');
-    document.title = (v === 'country' && arg ? A.name(arg.toUpperCase()) + ' · ' : (v !== 'explore' ? v[0].toUpperCase() + v.slice(1) + ' · ' : '')) + 'World Demographic Atlas';
+    document.title = (v === 'country' && arg ? A.name(arg.toUpperCase()) + ' · ' : (v !== 'explore' ? v[0].toUpperCase() + v.slice(1) + ' · ' : '')) + A.EXPLORER + ' · ' + A.BRAND;
     window.scrollTo(0, 0);
     // returning to a view already on screen keeps its state; a link with different settings in the URL re-renders it
     const P = path || 'explore', last = A.lastQS[P] || '';

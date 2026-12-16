@@ -28,7 +28,7 @@
     const t = TABS.some(x => x[0] === arg) ? arg : 'rank';
     A.stopTools(); A.tipHide();
     rootEl.querySelectorAll('.tabs a').forEach(a => a.dataset.t === t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-    document.title = TABS.find(x => x[0] === t)[1] + ' · World Demographic Atlas';
+    document.title = TABS.find(x => x[0] === t)[1] + ' · ' + A.EXPLORER + ' · ' + A.BRAND;
     ['tl-form', 'tl-top', 'tl-body'].forEach(id => { rootEl.querySelector('#' + id).innerHTML = ''; });
     if (t === 'rank') await rankTool(params('rank')); else if (t === 'dividend') await dividendTool(params('dividend')); else await lookTool(params('lookalikes'));
   }

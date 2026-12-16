@@ -8,52 +8,6 @@
     if (!st.playing) A.setQS({ ind: st.ind, y: st.year, cities: st.cities ? 1 : null });
   };
 
-  A.worldMap = function (el, opts) {
-    // opts: {colorOf(iso)->color|null, tip(iso, ev), click(iso), sel}
-    el.classList.add('mapwrap'); el.textContent = '';
-    const feats = A.geoFeats;
-    const svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', opts.label || 'World map');
-    const g = svg.append('g');
-    const proj = d3.geoNaturalEarth1();
-    const path = d3.geoPath(proj);
-    let W = 0, H = 0, paths, K = 1;
-    // optional layer drawn above the countries (arcs, bubbles): opts.overlay(g, proj, W, H, k)
-    function overlay() {
-      if (!opts.overlay || !W) return;
-      let o = g.select('g.ovl'); if (o.empty()) o = g.append('g').attr('class', 'ovl');
-      o.selectAll('*').remove(); opts.overlay(o, proj, W, H, K);
-    }
-    function layout(w) {
-      W = w; H = Math.round(w * 0.5);
-      proj.fitExtent([[4, 4], [W - 4, H - 4]], { type: 'Sphere' });
-      svg.attr('viewBox', `0 0 ${W} ${H}`);
-      g.selectAll('*').remove();
-      g.append('path').attr('class', 'grat').attr('d', path(d3.geoGraticule10()));
-      paths = g.selectAll('path.c').data(feats).join('path').attr('class', 'c').attr('d', path)
-        .on('pointermove', (ev, f) => opts.tip(f.id, ev, f))
-        .on('pointerleave', A.tipHide)
-        .on('click', (ev, f) => opts.click && opts.click(f.id));
-      recolor(); overlay();
-    }
-    function recolor() {
-      if (!paths) return;
-      paths.attr('fill', f => opts.colorOf(f.id) || 'var(--nodata)').classed('sel', f => opts.sel && opts.sel.includes(f.id));
-    }
-    const zoom = d3.zoom().scaleExtent([1, 12]).on('zoom', ev => { g.attr('transform', ev.transform); K = ev.transform.k; if (opts.onZoom) opts.onZoom(g.select('g.ovl'), K); });
-    svg.call(zoom).on('wheel.zoom', null);
-    const zb = document.createElement('div'); zb.className = 'zoom';
-    zb.innerHTML = '<button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button><button type="button" aria-label="Reset zoom" style="font-size:14px">⟲</button>';
-    el.appendChild(zb);
-    const [bi, bo, br] = zb.querySelectorAll('button');
-    bi.onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1.6);
-    bo.onclick = () => svg.transition().duration(300).call(zoom.scaleBy, 1 / 1.6);
-    br.onclick = () => svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity);
-    const ro = new ResizeObserver(() => { const w = el.clientWidth; if (w && Math.abs(w - W) > 2) layout(w); });
-    ro.observe(el);
-    if (opts.csv) A.exportable(el, { csv: opts.csv, title: opts.title, source: opts.source });
-    return { recolor, overlay, set(o) { Object.assign(opts, o); recolor(); }, proj: () => proj, k: () => K };
-  };
-
   A.renderExplore = async function (root) {
     if (A.qs.ind && A.ind[A.qs.ind]) st.ind = A.qs.ind;
     if (A.qint('y', 1800, 2100)) st.year = A.qint('y', 1800, 2100);
