@@ -74,4 +74,5 @@ python3 -I build/insights.py docs/data
 python3 -I build/analysis.py docs/data    # simulator inputs, crisis detector, birth echoes, fertility transition speed (about 3 minutes)
 python3 -I build/features.py docs/data    # Migration and Cities pages: mig.json (migrant corridors) and cities.json
 python3 -I build/econ.py docs/data        # Economics explorer: docs/data/econ/ (after build_data.py, which it reads)
+python3 build/stamp.py docs                # cache-busting versions on script, stylesheet and data URLs
 echo "Done. Serve the docs folder with any static server, e.g.  cd docs && python3 -m http.server"

@@ -416,3 +416,24 @@ a.tile:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.12);b
 .stats.wide{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
 .tile.soon{align-self:start}
 body.home .brand span{display:inline!important}
+
+/* explorer switcher (opened from the logo) */
+.brand .swcaret{width:10px;height:10px;margin-left:2px;opacity:.7;flex:none}
+.brand:hover .swcaret{opacity:1}
+dialog.switcher{position:fixed;top:60px;left:max(2vw,12px);margin:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 80px);overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+dialog.switcher::backdrop{background:rgba(5,15,25,.35)}
+.swhead{display:flex;align-items:center;gap:12px;padding:2px 4px 12px;font-family:Archivo,Inter,sans-serif;font-size:18px}
+.swhead a{font:600 14px Inter,sans-serif;color:var(--accentInk)}
+.swclose{border:0;background:transparent;color:var(--muted);font-size:18px;width:36px;height:36px;border-radius:8px;cursor:pointer}
+.swclose:hover{background:var(--soft);color:var(--ink)}
+.swtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.swtiles{grid-template-columns:minmax(0,1fr)}}
+.swtile{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--card);transition:border-color .15s,background .15s}
+a.swtile:hover,a.swtile:focus-visible{border-color:var(--muted);background:var(--soft)}
+.swtile.here{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.swtile.soon{border-style:dashed;background:var(--soft);color:var(--muted)}
+.swicon{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--soft)}
+.swtext{display:flex;flex-direction:column;gap:3px}
+.swtext b{font:800 19px/1.1 Archivo,Inter,sans-serif}
+.swtext small{font-size:13.5px;color:var(--muted);line-height:1.4}
+.swtext em{font-style:normal;font-size:12px;font-weight:700;color:var(--accentInk)}

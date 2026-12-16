@@ -31,7 +31,8 @@
   }
   const big = n => n >= 1e9 ? (n / 1e9).toFixed(1) + ' billion' : Math.round(n).toLocaleString('en-US');
   document.addEventListener('DOMContentLoaded', () => {
-    fetch('data/econ/home.json').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+    const v = document.documentElement.dataset.v; // data version (build/stamp.py)
+    fetch('data/econ/home.json' + (v ? '?v=' + v : '')).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
       // UN WPP 2024: estimates to 2023, projections after
       spark(document.getElementById('sp-pop'), d.pop, 'var(--c1)', 2023);
       spark(document.getElementById('sp-gdp'), d.gdppc, 'var(--c6)');
