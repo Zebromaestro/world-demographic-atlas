@@ -40,5 +40,11 @@
       document.getElementById('sp-pop-cap').textContent = `World population: ${big(p[0][1])} in ${p[0][0]}, ${big(p[7][1])} in ${p[7][0]}, ${big(p[p.length - 1][1])} projected for ${p[p.length - 1][0]} (UN World Population Prospects 2024; dashed: projection)`;
       document.getElementById('sp-gdp-cap').textContent = `World GDP per person: $${g[0][1].toLocaleString('en-US')} in ${g[0][0]}, $${g[g.length - 1][1].toLocaleString('en-US')} in ${g[g.length - 1][0]} (Maddison Project Database 2023, 2011 international dollars)`;
     }).catch(() => { /* the tiles work without their charts */ });
+    fetch('data/mil/home.json' + (v ? '?v=' + v : '')).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+      const m = d.milex; // billions of current US$, sum of countries with SIPRI data
+      spark(document.getElementById('sp-mil'), m, 'var(--c7)');
+      const tr = b => b >= 1000 ? '$' + (b / 1000).toFixed(2) + ' trillion' : '$' + Math.round(b).toLocaleString('en-US') + ' billion';
+      document.getElementById('sp-mil-cap').textContent = `World military spending: ${tr(m[0][1])} in ${m[0][0]}, ${tr(m[m.length - 1][1])} in ${m[m.length - 1][0]} (SIPRI via the World Bank, current US$, not adjusted for inflation)`;
+    }).catch(() => { /* the tiles work without their charts */ });
   });
 })();

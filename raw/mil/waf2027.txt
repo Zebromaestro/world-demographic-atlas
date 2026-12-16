@@ -1,0 +1,161 @@
+AFGHANISTAN|1,0,0,10,23,1|0,0,0,0,0,0|0,0,0,0,0,0|Islamic Emirate of Afghanistan Air Force:35|EMB-314 (A-29):1|||Mi-8/17:7;S-70/UH-60A:7;MD530F:5;Mi-24:4
+ALBANIA|0,0,0,0,18,2|0,0,0,0,0,0|0,0,0,0,4,0|Albanian Air Force:20||||BO105:4;H215M/AS532:4;Bell 205:3;Bell 206:2
+ALGERIA|154,10,4,64,300,90|48,0,0,0,3,0|0,0,0,0,0,0|Algerian Air Force:604;Algerian Navy:18|Su-30/34/35:65:36;MiG-29:46;Su-24:41;Su-57:2:12|Beech 1900 (Recce):6;King Air 200/350 (MPA):3;King Air 200 (Recce):1|Il-78:4|Mi-8/17/171:141;Mi-28:42;Mi-24:32;Mi-2:22
+ANGOLA|49,4,0,21,115,34|0,0,0,0,4,4|0,0,0,0,0,0|Angolan National Air Force:223|MiG-23:22;Su-30:12;Su-22:9;EMB-314:6|C295 (MPA):2;C212 (MPA):1;Citation I (MPA):1||Mi-8/17/171:65;SA316/319/SE3160:21;Mi-24:14;Bell 212:9
+ANTIGUA AND BARBUDA|0,0,0,2,0,0|0,0,0,0,0,0|0,0,0,0,0,0|Antigua and Barbuda Defence Force:2||||
+ARGENTINA|17,14,1,29,99,70|16,0,0,0,4,0|0,0,0,0,8,0|Argentinian Air Force:119;Argentinian Army:80;Argentinian Navy:31|IA-63:11:4;F-16A:6:12|King Air 200 (MPA):5;King Air 200 (Recce):2;P-3C (MPA):2;S-2 (MPA):2;Learjet 35 (EW):1;Learjet 35 (Recce):1;DA62 (Recce):1|KC-130H:1|UH-1H:50;Bell 212/412:13;MD500:8;Bell 206:8
+ARMENIA|18,0,0,3,36,12|0,0,0,0,6,0|0,0,0,0,0,0|Armenian Air Force:57;Nagorno-Karabakh Defence Army Air Force:12|Su-25:14;Su-30:4|||Mi-24:20;Mi-8/17/171:11;Mi-8:5;H145:0:6
+AUSTRALIA|95,35,6,38,65,107|0,0,0,20,54,0|28,0,0,0,0,0|Royal Australian Air Force:257;Royal Australian Army:66;Royal Australian Navy:23|F-35A:71::28;F/A-18F:24|737 (P-8A) (MPA):14;EA-18G (EW):12;737 (E-7A) (AEW):6;G550 (EW):3|A330 MRTT (KC-30A):6|S-70/MH-60R:23:13;S-70/UH-60M:19:21;CH-47F:14;AH-64E:9:20
+AUSTRIA|15,0,0,10,41,24|12,0,0,4,36,0|0,0,0,0,0,0|Austrian Air Force:90|Eurofighter:15;M-346FA:0:12|||Bell 212:22;OH-58:10;S-70/UH-60M:9:12;AW169M:0:24
+AZERBAIJAN|49,0,0,3,87,41|31,0,0,1,0,2|0,0,0,0,0,0|Azerbaijan Air Force:180|Su-25:32;MiG-29:12;JF-17:5:31|||Mi-8/17:64;Mi-24:16;Ka-32:4;Bell 412:3
+BAHAMAS|0,0,0,2,0,0|0,0,0,0,0,0|0,0,0,0,0,0|Royal Bahamas Defence Force:2||||
+BAHRAIN|28,0,0,3,66,40|3,0,0,0,0,0|0,0,0,0,0,0|Royal Bahraini Air Force:135;Royal Bahraini Navy:2|F-16C/D:28:3|||AH-1E/F:22;Bell 212/412:22;AH-1Z:12;S-70/UH-60M:8
+BANGLADESH|41,4,0,17,67,84|0,0,0,0,0,0|0,0,0,0,0,0|Bangladesh Air Force:192;Bangladesh Army:13;Bangladesh Navy:8|F-7:35;MiG-29:6|Dornier 228NG (MPA):4||Mi-17/171:35;Bell 212:14;Mi-171:5;AW139:4
+BELARUS|65,0,0,4,70,26|0,0,0,0,2,0|0,0,0,0,0,0|Belarus Air Force:165|MiG-29:31;Su-25:18;Su-30:16|||Mi-8:36;Mi-24/35:31:2;Mi-26:3
+BELGIUM|59,0,0,7,16,27|0,0,0,5,13,18|19,0,0,0,0,0|Belgian Air Force:109|F-16A:44;F-35A:15::19|||AW109:10;NH90 (NFH):4;H145M:2:13
+BELIZE|0,1,0,1,1,0|0,0,0,0,0,0|0,0,0,0,0,0|Belize Defence Force:3||Cessna 208 (Recce):1||UH-1H:1
+BENIN|0,1,0,2,7,0|0,0,0,0,0,0|0,0,0,0,0,0|Benin Air Force:10||Cessna 208 (Recce):1||H125M/AS350:4;H215M/AS332:3
+BHUTAN|0,0,0,0,2,0|0,0,0,0,0,0|0,0,0,0,0,0|Royal Bhutan Army:2||||Mi-8:2
+BOLIVIA|0,2,0,16,28,20|0,0,0,0,0,0|0,0,0,0,0,0|Bolivian Air Force:58;Bolivian Army:7;Bolivian Navy:1||Learjet 35 (Recce):2||UH-1H:10;H215M/AS332:6;Z-9:5;H145:3
+BOSNIA-HERZEGOVINA|0,0,0,0,14,0|0,0,0,0,0,0|0,0,0,0,0,0|Air Force Brigade of Bosnia and Herzegovina:14||||SA341/342:8;UH-1H:5;Mi-8:1
+BOTSWANA|10,0,0,9,16,10|0,0,0,0,2,0|0,0,0,0,0,0|Botswana Defence Force:45|F-5A:10|||H125M/AS350:10;Bell 412:6;AW189:0:2
+BRAZIL|77,23,0,101,164,129|18,0,0,13,15,27|72,0,0,2,0,0|Brazilian Air Force:346;Brazilian Army:91;Brazilian Navy:57|F-5EM:34;EMB-314 (A-29):22;Gripen E:10:18:72;AMX-A/T-1:8;A-4KU:3|EMB-110 (MPA):8;C295 (SAR):5;ERJ-145 (AEW):5;ERJ-145 (Recce):3;P-3AM (MPA):2||H225M:42:4;H125M/AS550:33;AS365/565:32;S-70/UH-60L/M:16
+BRUNEI|0,0,0,5,17,6|0,0,0,0,6,0|0,0,0,0,0,0|Royal Brunei Air Force:28||||S-70A/i:16;Bell 214:1;H145M:0:6
+BULGARIA|21,0,0,6,22,27|4,0,0,0,0,4|0,0,0,0,0,0|Bulgarian Air Force:73;Bulgarian Navy:3|MiG-29:10;F-16C:6:4;Su-25:5|||H215M/AS532:12;Mi-24:3;AS365/565:3;Bell 206:2
+BURKINA FASO|3,2,0,2,18,0|0,0,0,0,2,0|0,0,0,0,0,0|Burkina Faso Air Force:25|EMB-314:3|DA42 (Recce):1;DA62 (Recce):1||H125M/AS350:8;Mi-24/35:5;Mi-8/171:3:2;Mi-26:1
+BURUNDI|0,0,0,1,7,2|0,0,0,0,0,0|0,0,0,0,0,0|Burundi Air Force:10||||Mi-24:3;SA342:3;Bell 412:1
+CAMBODIA|0,0,0,4,21,0|0,0,0,0,0,0|0,0,0,0,0,0|Royal Cambodian Air Force:25||||Mi-8/17:11;Z-9:8;AW109:1;H125M/AS350:1
+CAMEROON|0,2,0,6,21,6|0,0,0,0,0,0|0,0,0,0,0,0|Cameroon Air Force:35||Cessna 208 (Recce):2||Bell 412:6;Mi-17:5;AW109:4;Z-9:3
+CANADA|66,28,5,29,127,102|10,17,7,6,3,52|76,8,0,0,0,0|Royal Canadian Air Force:357|F/A-18A:66;F-35A:0:10:76|C295 (SAR):13:3;P-3 (CP-140) (MPA):10;King Air 350 (Recce):3;C-130H (SAR):2;737 (P-8A) (MPA):0:14:2;Global 6500 (AEW):0::6|KC-130H:3;A310:2;A330 MRTT:0:7|Bell 412:73;S-92:27;CH-47F:14;AW101 (SAR):13:3
+CENTRAL AFRICAN REPUBLIC|8,0,0,0,0,0|0,0,0,0,0,0|0,0,0,0,0,0|Central African Republic Air Force:8|L-39:8|||
+CHAD|7,2,0,7,9,8|0,0,0,0,0,0|0,0,0,0,0,0|Chad Air Force:33|Su-25:7|Cessna 208 (Recce):2||Mi-8/17/171:6;Mi-24:3
+CHILE|45,18,5,33,78,91|0,0,0,0,0,33|0,0,0,0,0,0|Chilean Air Force:189;Chilean Army:34;Chilean Navy:47|F-16A/C:35;F-5E:10|P68 (Recce):7;C295 (MPA):3;EMB-110 (MPA):3;707 (E-3D) (AEW):2;P-3 (MPA):2;Learjet 35 (Recce):1|KC-130R:3;KC-135E:2|Bell 412:15;AS365:9;UH-1H:8;H215M/AS532:7
+CHINA|2470,111,9,287,913,389|0,0,0,0,23,57|50,0,0,0,0,0|People's Liberation Army Air Force:2682;People's Liberation Army Ground Force:857;People's Liberation Army Naval Air Force:640|J-10:617;J-11/16/Su-27/30/35:436;J-7:417;J-20:300;JH-7:230;J-11/15/Su-30/33:177::50;H-6:150;J-8:143|Y-8 (EW):17;Y-9 (KJ-500) (AEW):14;Y-8 (KJ-200) (AEW):11;Y-8 (MPA):10;Y-8 (Recce):9;Ka-31 (AEW):9;Y-8 (AEW):8;Y-9 (HJ/KJ-500) (AEW):8;J-15 (EW):6;Challenger 870 (Recce):5;Il-76 (KJ-2000) (AEW):4;An-30 (EW):3;SH-5 (SAR):3;737 (MPA):2;Y-7 (SAR):1;Z-18 (AEW):1|YY-20:7;Il-78:2|Mi-17/171:258;Z-19:175:11;Z-9:141;Z-8:130
+COLOMBIA|40,27,1,79,206,73|15,0,0,2,0,2|0,0,0,0,0,6|Colombian Aerospace Force:272;Colombian Army:125;Colombian Navy:29|EMB-314:24;Kfir:16;Gripen E:0:15|BT-67 (Recce):6;Cessna 208 (Recce):6;Citation Ultra (Recce):5;King Air 200/350 (EW):4;King Air 350 (EW):3;CN235 (MPA):2;CN235 (Recce):1|767 MMTT:1|S-70i/UH-60L:50;UH-1H:49;UH-1H/N:32;S-70/AH/MH/UH-60L:24
+CONGO|0,0,0,1,11,0|0,0,0,0,0,0|0,0,0,0,0,0|Congolese Air Force:11;Congolese Navy:1||||Mi-8/17:8;Mi-24:2;Mi-14:1
+CONGO (DEMOCRATIC REPUBLIC)|6,0,0,10,38,2|4,0,0,5,0,0|0,0,0,2,0,0|Democratic Republic of Congo Air Force:56|Su-25:6;Mwari:0:4|||SA330:10;Mi-24:9;Mi-8/17:6;SA342:3
+CROATIA|12,0,0,0,29,26|0,0,0,0,8,0|0,0,0,0,0,0|Croatian Air Force:67|Rafale:12|||OH-58:15;Mi-171:10;S-70/UH-60M:4:8
+CUBA|0,0,0,4,13,3|0,0,0,0,0,0|0,0,0,0,0,0|Cuban Revolutionary Air and Air Defense Force:20||||Mi-8/17:9;Mi-35:4
+CYPRUS|0,0,0,0,12,0|0,0,0,0,1,0|0,0,0,0,6,0|Cyprus National Guard – Air Command:12||||H145M:5:1:6;SA342:4;AW139:3
+CZECH REPUBLIC|28,2,0,11,41,16|0,0,0,1,8,2|24,0,0,0,0,0|Czech Air Force:98|L-159A:16;Gripen C:12;F-35A:0::24|L-410 (Recce):2||Mi-17/171:20;W-3:10;UH-1Y:7:2;AH-1Z:4:6
+DENMARK|20,3,0,4,34,26|6,2,0,0,0,0|16,0,0,0,3,0|Royal Danish Air Force:87|F-35A:20:6:16|Challenger 604 (MPA):3;737 (P-8A) (MPA):0:2||AW101:14;H125M/AS550:11;S-70/MH-60R:9::3
+DJIBOUTI|0,2,0,5,10,0|0,0,0,0,0,0|0,0,0,0,0,0|Djibouti Air Force:17||Cessna 208 (Recce):2||AS565:4;Mi-8:2;Mi-24:2;AS355:1
+DOMINICAN REPUBLIC|8,1,0,11,44,17|0,0,0,0,0,0|0,0,0,0,0,0|Dominican Republic Air Force:65;Dominican Republic Army:16|EMB-314:8|P2006T (MPA):1||OH-58:20;UH-1H:17;AW169:4;Bell 206/TH-67A:2
+ECUADOR|0,8,0,23,40,34|0,1,0,2,0,0|0,0,0,0,0,0|Ecuadorian Air Force:52;Ecuadorian Army Aviation:32;Ecuadorian Navy:21||King Air 200/300/360 (MPA):5:1;CN235 (MPA):2;Citation II (Recce):1||H125M/AS350:10;Mi-171:7;H145:6;AW119:5
+EGYPT|348,11,0,53,348,344|11,0,0,2,9,0|0,0,0,0,0,0|Egyptian Air Force:1104|F-16A/C:168;Mirage 5E2/SDE/SDR:75;Rafale DM/EM:43:11;MiG-29:31;Mirage 2000EM:15;Alpha Jet:13;AT-802U:3|E-2C (AEW):7;Beech 1900 (EW):4||SA342:89;Mi-8/17:62;Ka-52:46;AH-64D:41:2
+EL SALVADOR|15,0,0,3,24,10|0,0,0,1,0,0|0,0,0,0,0,0|Salvadoran Air Force:52|A-37:15|||UH-1H:13;MD500:8;Bell 412:3
+EQUATORIAL GUINEA|2,0,0,4,11,4|0,0,0,0,0,0|0,0,0,0,0,0|Equatorial Guinea Air Force:21|Su-25:2|||Mi-24:7;Bell 206:2;Ka-29:1;Z-9:1
+ERITREA|1,0,0,5,13,1|0,0,0,0,0,0|0,0,0,0,0,0|Eritrean Air Force:20|Su-27:1|||Mi-17/171:6;Mi-24:6;Bell 412:1
+ESTONIA|0,0,0,2,0,0|0,0,0,0,0,0|0,0,0,0,0,0|Estonian Air Force:2||||
+ESWATINI|0,0,0,0,5,0|0,0,0,0,0,0|0,0,0,0,0,0|Umbutfo Eswatini Defence Force:5||||SA316:3;UH-1H:2
+ETHIOPIA|24,0,0,8,36,46|0,0,0,0,0,0|0,0,0,0,0,0|Ethiopian Air Force:104;Ethiopian Army Aviation:10|Su-27/30:15;MiG-23:9|||Mi-8/17:15;UH-1H:8;Mi-24/35:7;AW119:3
+FINLAND|55,1,0,10,20,84|0,0,0,0,0,0|54,0,0,0,0,0|Finnish Air Force:135;Finnish Army:35|F/A-18C:53;F-35A:2::54|C295 (EW):1||NH90 (TTH):20
+FRANCE|226,43,15,118,422,152|43,17,0,25,47,23|63,3,0,0,139,0|French Air and Space Force:508;French Army:314;French Navy:154|Rafale B/C:113:42:63;Mirage 2000D:49;Rafale M:40:1;Mirage 2000-5F:24|ATL-2 (MPA):22;Falcon 50 (MPA):8;707 (E-3F) (AEW):4;E-2C/D (AEW):3:3;King Air 350 (Recce):2;Falcon 20 (MPA):2;Falcon 2000LXS (MPA):2:10;Falcon 8X (SIGINT):0:2:1;Global 6500 (AEW):0:2:2|A330 MRTT:13;KC-130J:2|SA342:103;Tiger:67;NH90 (TTH):64:17;AS555:40
+GABON|6,0,0,2,17,0|0,0,0,0,0,0|0,0,0,0,0,0|Gabon Air Force:25|Mirage F1:6|||SA330:5;SA342:3;AW139:2;H120:2
+GEORGIA|7,0,0,2,42,10|0,0,0,0,0,0|0,0,0,0,0,0|Georgian Land Forces:57;Abkhazian Air Force:4|Su-25:7|||Mi-8/171:15;UH-1H:14;Mi-24:9;Mi-14:2
+GERMANY|187,28,3,58,285,17|92,6,0,0,181,0|0,1,0,0,0,0|German Air Force:356;German Army:180;German Navy:42|Eurofighter:127:58;Tornado IDS:60;F-35A:0:34|Tornado ECR (EW):21;737 (P-8A) (MPA):3:5;Dornier 228/NG (MPA):2;A319 (Recce):1;Global 6000 (SIGINT):1:1:1|KC-130J:3|NH90 (TTH):83:2;CH-53G/GA/GS:82;Tiger:49;H145/M:34:71
+GHANA|0,2,0,2,2,5|0,0,0,0,4,0|0,0,0,0,3,0|Ghana Air Force:11||DA42 (Recce):2||Bell 412:1;H175/M:1:2;H160:0:1;Mi-35:0:1:3
+GREECE|176,9,0,14,264,86|0,0,0,3,39,0|40,0,0,3,0,0|Hellenic Air Force:294;Hellenic Army Aviation:235;Hellenic Navy:20|F-16C/V:112;Mirage 2000-5/Mk II:24;Rafale DG/EG:24;F-4E:16;F-35A:0::40|ERJ-145 (AEW):4;P-3B (MPA):2;King Air 200 (Recce):2;CL-415 (SAR):1||UH-1H:58;OH-58:57;Bell 205:38;AH-64A/D:28
+GUATEMALA|0,2,0,10,20,0|0,0,0,1,0,0|0,0,0,0,0,0|Guatemalan Air Force:32||PC-12NG (Recce):2||UH-1H:8;Bell 212/412/EPX:5;Bell 206:4;Bell 205:1
+GUINEA|0,0,0,0,11,0|0,0,0,0,0,0|0,0,0,0,0,0|Guinea Air Force:11||||Mi-24/25:5;Mi-17:4;SA330:2
+GUYANA|0,2,0,4,4,0|0,0,0,0,0,0|0,0,0,0,0,0|Guyana Defence Force:10||Dornier 228NG (MPA):2||Bell 206:1;Bell 407:1;Bell 412:1;Bell 429:1
+HONDURAS|13,1,0,10,13,10|0,0,0,0,0,0|0,0,0,0,2,0|Honduran Air Force:47|A-37:7;F-5E:6|King Air 200 (Recce):1||UH-1H:6;H145:4::2;Bell 412:2;BO105:1
+HUNGARY|15,0,0,4,46,20|4,0,0,0,0,0|0,0,0,0,0,0|Hungarian Air Force:85|Gripen C:15;L-39NG:0:4|||H145:19;H225M:16;Mi-24:8;Mi-8/17:3
+INDIA|588,72,6,279,878,335|121,5,0,40,229,72|211,6,0,0,4,36|Indian Air Force:1635;Indian Army Aviation:287;Indian Navy:236|Su-30MKI:263:12;Jaguar M/S:123;MiG-29:60;Mirage 2000H/I:44;MiG-29K:36;Rafale DH/EH:32::114;Tejas:30:83:97;Rafale M:0:26|Dornier 228 (MPA):31:3;Ka-31 (AEW):14;737 (P-8I) (MPA):12::6;ERJ-145 (AEW):3;Gulfstream III (EW):3;Il-76 (A-50) (AEW):3:2;737 (Recce):2;G100/1125 Astra (Recce):2;Global 5000 (ELINT):2|Il-78:6|Dhruv ALH/Rudra:339:60;Mi-17:222;SA316/319:121;SA315:62:2
+INDONESIA|81,16,1,74,181,121|96,4,0,22,28,1|85,0,0,4,6,24|Indonesian Air Force:273;Indonesian Army:152;Indonesian Navy:49|F-16A/C:25;Hawk 209:21;Su-27/30/35:16::11;EMB-314:13;Rafale:6:36;Kaan:0:48;KF-21:0::50;M-346FA:0:12:24|CN235 (MPA):6;737 (MPA):3;C295/CN235 (MPA):3;C212 (MPA):3;NC212i (Recce):1;A-Viator (MPA):0:4|KC-130B:1|Bell 412:61;BO105:21;H225M:14;H215M/AS332:13
+IRAN|186,4,1,69,113,102|0,0,0,0,0,0|25,0,0,0,0,0|Islamic Republic of Iran Air Force:284;Islamic Republic of Iran Army:68;Islamic Republic of Iran Navy:32;Islamic Revolutionary Guard:91|F-4D/E/RF-4E:64;F-14:38;F-5E:33;MiG-29:18;Su-22:14;Mirage F1EQ:12;F-7:7;Su-35:0::25|707 (EW):1;Falcon 50 (Recce):1;F27 (MPA):1;Falcon 20 (SAR):1|707:1|CH-47C:27;Bell 214:24;Mi-171:22;AH-1J:12
+IRAQ|62,17,0,10,157,119|0,0,0,0,8,2|0,0,0,0,0,0|Iraqi Air Force:174;Iraqi Army Aviation Command:191|F-16C/IQ:26;Su-25:25;L-159A:9;AC-208:2|CH2000 (Recce):7;King Air 350 (Recce):6;Cessna 208 (Recce):2;DHC-6 (Recce):2||Mi-8/171:42;Bell 407:37;Mi-35:22;H135:19
+IRELAND|0,3,0,5,8,8|0,0,0,0,4,0|0,0,0,0,0,0|Irish Air Corps:24||C295 (MPA):2;DHC-6 (Recce):1||AW139:6;H135:2;H145M:0:4
+ISRAEL|285,19,15,14,118,151|27,1,4,0,24,0|50,0,0,0,18,0|Israel Air and Space Force:602|F-16C/I:171;F-15A/C/I/IA:66:25:25;F-35I:48:2:25|King Air 200 (Recce):13;Gulfstream V (SIGINT):3;G550 (AEW):2:1;G550 (Recce):1|KC-130H:7;707:6;767 (KC-46A):2:4|S-70/UH-60A:50;AH-64A/D/E:47:12:18;CH-53/K:21:12
+ITALY|170,22,8,30,355,149|28,4,6,9,24,5|60,0,0,0,37,0|Italian Air Force:390;Italian Army:226;Italian Navy:118|Eurofighter:89:24;F-35A/B:43:4:48;Tornado IDS:19;AV-8B+:11;F-35B:8::12|Tornado ECR (EW):12;ATR 72 (MPA):4;C-27J (EW):3;G550 (AEW):2;King Air 350 (Recce):1;G550 (EW):0:4|767 (KC-767A):4;KC-130J:4;A330 MRTT:0:6|NH90 (TTH):59;NH90 (NFH/TTH):55;AW129:37;Bell 205:33
+IVORY COAST|0,3,0,3,13,2|0,0,0,0,0,0|0,0,0,1,0,0|Ivory Coast Air Force:21||King Air 90/360 (Recce):3||H125/AS350:5;Mi-8/17:4;Mi-24:4
+JAMAICA|0,2,0,0,14,2|0,0,0,0,2,0|0,0,0,0,0,0|Jamaica Defence Force:18||DA62 (Recce):1;King Air 350 (MPA):1||Bell 429:8:1;Bell 505:6;Bell 412:0:1
+JAPAN|272,136,12,52,573,401|3,14,0,3,33,2|85,23,9,0,135,24|Japan Air Self-Defence Force:756;Japan Ground Self-Defence Force:414;Japan Maritime Self-Defence Force:276|F-15J:153;F-2A:61;F-35A/B:58:3:85|P-1 (MPA):39:8:23;P-3C (MPA):30;Hawker 800 (SAR):25;E-2C/D (AEW):18:5;US-2 (SAR):7;EP-3 (ELINT):5;767 (AEW):4;OP-3C (Recce):4;YS-11 (EW):3;C-2 (ELINT):1;C-2 (EW):0:1|767 (KC-46A):6::9;767 (KC-767J):4;KC-130H:2|UH-1J:116;S-70/SH-60J/K/L/UH-60J:106:6;CH-47J/JA:68:12;AH-1S:67
+JORDAN|52,11,0,11,137,66|12,0,0,0,2,0|0,0,0,0,0,0|Royal Jordanian Air Force:277|F-16A/V:42:12;AT-802:10|Cessna 208 (Recce):10;M28 (EW):1||AH-1E/F:44;UH-1H:35;S-70/UH-60A/L/M:32:2;H135/EC635:10
+KAZAKHSTAN|48,0,0,20,71,25|3,0,0,2,4,0|0,0,0,0,0,0|Kazakhstan Air Force:164|Su-27/30:38:3;Su-25:10|||Mi-8/17:49;Mi-24/35:12:4;H145:7;Mi-26:2
+KENYA|17,2,0,21,84,28|0,0,0,0,0,0|0,0,0,0,0,0|Kenya Air Force:107;Kenya Army:45|F-5E:17|Cessna 208 (Recce):2||MD500/530F:45;SA330:13;H125M/AS550:8;UH-1H:6
+KUWAIT|52,0,3,2,68,13|25,0,0,0,24,6|0,4,0,0,0,0|Kuwait Air Force:134;Kuwait Naval Force:4|F/A-18C:27;Eurofighter Typhoon:25:3;F/A-18E:0:22|King Air 350 (Recce):0::4|KC-130J:3|H225M:28;AH-64D/E:16:24;SA342:13;SA330:6
+KYRGYZSTAN|0,0,0,0,7,0|0,0,0,0,0,0|0,0,0,0,0,0|Kyrgyz Air Force:7||||Mi-8/17:5;Mi-24:2
+LAOS|0,0,0,2,22,40|0,0,0,0,0,0|0,0,0,0,0,0|Lao People's Liberation Army Air Force:64||||Mi-17/172:17;Z-9:4;Ka-32:1
+LATVIA|0,0,0,0,3,0|0,0,0,0,1,0|0,0,0,0,4,0|Latvian Air Force:3||||S-70/UH-40M:3:1;MD530F:0::4
+LEBANON|9,0,0,0,68,9|0,0,0,0,0,0|0,0,0,0,0,0|Lebanese Air Force:86|EMB-314 (A-29):6;AC-208:3|||UH-1H:44;SA330:11;SA342:7;MD530F:6
+LESOTHO|0,0,0,3,4,0|0,0,0,0,0,0|0,0,0,0,0,0|Lesotho Defence Force:7||||Bell 412:3;H125M/AS350:1
+LIBYA|23,0,0,13,43,73|0,0,0,0,0,0|0,0,0,0,0,0|Libyan Air Force:125;Libyan National Army:27|MiG-21:12;Su-24:4;MiG-23:3;Mirage F1:2;Su-22:1;MiG-29:1|||Mi-8/171:10;SA341/342:9;Mi-24/35:7;Mi-2:6
+LITHUANIA|0,0,0,5,6,0|0,0,0,0,2,0|0,0,0,3,2,0|Lithuanian Air Force:11||||AS365:3;S-70/UH-60M:2:2:2;Mi-8:1
+LUXEMBOURG|0,0,0,1,0,0|0,0,0,0,0,0|0,0,0,0,0,0|Luxembourg Air Force:1||||
+MADAGASCAR|0,0,0,2,5,0|0,0,0,0,0,0|0,0,0,0,0,0|Madagascar Air Force:7||||H125M/AS350:2;SA318:2;H130:1
+MALAWI|0,0,0,2,7,0|0,0,0,0,0,0|0,0,0,0,0,0|Malawi Defence Force Air Wing:9||||H125M/AS350/550:2;SA330:2;SA341:2;AS355:1
+MALAYSIA|36,6,4,15,39,34|18,2,0,0,0,0|18,0,0,0,0,0|Royal Malaysian Air Force:107;Malaysian Army Air Corps:16;Royal Malaysian Navy:11|Su-30:18;Hawk 208:11;F/A-18D:7;FA-50:0:18:18|CN235 (MPA):3;King Air 200 (MPA):2;C-130H (MPA):1;ATR 72 (MPA):0:2|KC-130H:4|H225M:12;AW109:10;MD530:6;Super Lynx 100:5
+MALDIVES|0,2,0,0,3,0|0,0,0,0,0,0|0,0,0,0,0,0|Maldives National Defence Force:5||Dornier 228 (MPA):2||Dhruv ALH:3
+MALI|23,1,0,7,9,4|0,0,0,0,0,0|0,0,0,0,0,0|Mali Air Force:44|L-39:14;MiG-21:9|Cessna 208 (Recce):1||Mi-24/35:7;H215M/AS332:2
+MALTA|0,4,0,0,4,0|0,1,0,0,1,0|0,0,0,0,0,0|Armed Forces of Malta – Air Wing:8||King Air 200/360 (MPA):3:1;BN-2 (MPA):1||AW139:3:1;SA316:1
+MAURITANIA|4,2,0,7,4,6|0,0,0,0,0,0|0,0,0,0,0,0|Mauritanian Air Force:23|EMB-314 (A-29):4|Cessna 208 (Recce):2||AW109:2;Z-9:2
+MEXICO|19,19,0,43,152,170|0,0,0,1,11,0|0,0,0,0,0,0|Mexican Air Force:273;Mexican Navy:130|PC-7:17;F-5E:2|CN235 (MPA):6;King Air 350 (MPA):5;Citation I (Recce):2;ERJ-145 (MPA):2;King Air 350 (Recce):2;ERJ-145 (AEW):1;Dash 8 (MPA):1||Mi-8/17:23;S-70/UH-60M:19:7;Bell 407:17;Mi-17:16
+MOLDOVA|0,0,0,1,2,0|0,0,0,0,0,0|0,0,0,0,0,0|Moldovan Air Force:1;Transnistrian Air Force:2||||Mi-2:1;Mi-8:1
+MONGOLIA|0,0,0,3,3,5|0,0,0,0,0,0|0,0,0,0,0,0|Mongolian Air Force:11||||Mi-171:2;H145:1
+MONTENEGRO|0,0,0,0,10,0|0,0,0,0,0,0|0,0,0,0,0,0|Montenegrin Air Force:10||||SA341/342:5;Bell 412:3;Bell 505:2
+MOROCCO|84,4,2,29,81,77|24,0,0,2,21,0|0,0,0,0,12,0|Royal Moroccan Air Force:271;Royal Moroccan Navy:6|Mirage F1:46;F-5E:23;F-16C:15:24|Falcon 20 (EW):2;King Air 350 (MPA):2|KC-130H:2|SA330:27;SA342:23;AH-64E:13:11:12;Bell 205:7
+MOZAMBIQUE|10,0,0,5,6,1|1,0,0,0,0,0|0,0,0,0,0,0|Mozambique Air Force:22|MiG-21:8;Mwari:2:1|||Mi-8/17:2;Mi-25:2;SA341:2
+MYANMAR|89,5,0,35,85,95|9,0,0,0,0,22|0,0,0,0,0,0|Myanmar Air Force:304;United Wa State Army:5|MiG-29:28;A-5:20;F-7:18;FTC-2000:10;JF-17/B:7:9;Su-30:6|BN-2 (MPA):5||Mi-2:22;Mi-8/17:16;SA316/SE3160:13;W-3:12
+NAMIBIA|11,0,0,5,8,13|0,0,0,0,0,0|0,0,0,0,0,0|Namibian Air Force:37|F-7:11|||Mi-24:3;Mi-8:2;SA316:2;SA315:1
+NATO|0,14,10,3,0,0|0,0,2,0,0,0|0,10,0,0,0,0|null:27||707 (E-3A) (AEW):14;Global 6500 (AEW):0::10|A330 MRTT:10:2|
+NEPAL|0,0,0,7,10,0|0,0,0,0,0,0|0,0,0,0,2,0|Nepal Army Air Wing:17||||Mi-17:4::2;H125M/AS350:2;SA315:2;AW139:1
+NETHERLANDS|44,0,0,4,71,19|0,0,0,5,20,8|5,1,0,0,0,0|Royal Netherlands Air Force:67;Netherlands Defence Helicopter Command:71|F-35A:44::5|Global 6500 (AEW):0::1||AH-64E:20:8;CH-47F:20;NH90 (NFH):19;H215M/AS532:12
+NEW ZEALAND|0,6,0,7,21,13|0,0,0,2,5,0|0,0,0,0,0,0|Royal New Zealand Air Force:47||737 (P-8A) (MPA):4;King Air 350 (Recce):2||NH90 (TTH):8;SH-2G:8;AW109:5;S-70/MH-60R:0:5
+NICARAGUA|0,0,0,5,11,1|0,0,0,0,0,0|0,0,0,0,0,0|Nicaraguan Air Force:17||||Mi-8/171:10;Bell 206:1
+NIGER|2,4,0,6,10,2|0,0,0,0,2,0|0,0,0,0,0,0|Niger Air Force:24|Su-25:2|Cessna 208 (Recce):2;DA42 (Recce):2||Bell 412:4;Mi-17:3;SA342:2;Mi-24/35:1:2
+NIGERIA|38,11,0,12,68,25|24,0,0,4,51,0|0,0,0,0,0,0|Nigerian Air Force:142;Nigerian Army:2;Nigerian Navy:10|Alpha Jet:12;EMB-314 (A-29):12;F-7:11;JF-17:3;M-346FA:0:24|DA62 (Recce):4;Dornier 228 (MPA):2;King Air 350 (Recce):2;ATR 42 (MPA):1;Citation CJ3 (Recce):1;DA42 (Recce):1||AW109:29:9;Mi-24/35:15:18;Mi-17/171:6;T129:6
+NORTH KOREA|455,1,0,1,205,176|0,0,0,0,0,0|0,0,0,0,0,0|Korean People's Army Air Force:838|F-5 (Shenyang):106;F-6:97;H-5:80;MiG-23:56;Su-25:34;F-7:30;MiG-21:26;MiG-29:26|Il-76 (AEW):1||MD500:84;Mi-2:48;Mi-8:41;Mi-24:20
+NORTH MACEDONIA|0,0,0,0,10,10|0,0,0,0,8,0|0,0,0,0,0,0|Army of the Republic of North Macedonia:20||||Mi-8/17:6;Mi-24:4;AW149:0:4;AW169M:0:4
+NORWAY|43,5,0,4,34,23|0,0,0,0,6,0|0,0,0,0,0,0|Royal Norwegian Air Force:109|F-35A:43|737 (P-8A) (MPA):5||Bell 412:18;AW101:16;S-70/MH-60R:0:6
+OMAN|39,4,0,9,31,45|0,0,0,0,0,0|0,0,0,0,0,0|Royal Air Force of Oman:128|F-16C:17;Eurofighter Typhoon:12;Hawk 203:10|C295 (MPA):4||NH90 (TTH):18;Super Lynx 120:13
+PAKISTAN|425,29,4,66,322,563|27,0,0,0,0,0|0,0,0,0,0,0|Pakistan Air Force:807;Pakistan Army:554;Pakistan Navy:48|JF-17:131:27;Mirage 5EF/F/PA:90;F-7:72;Mirage IIIEP/OF/RP:68;F-16A/C:44;J-10C:20|Saab 2000 (AEW):7;P-3C (MPA):6;Y-8 (AEW):4;ATR 72 (MPA):4;King Air 350 (Recce):3;Falcon 20 (EW):2;P2012 (MPA):2;Hawker 850 (Recce):1|Il-78:4|AH-1F:50;Mi-8/17/171:50;SA330:42;H125M/AS550:36
+PANAMA|0,2,0,13,24,0|0,4,0,0,0,0|0,0,0,0,0,0|Aeronaval Service of Panama:39||King Air 250/350 (MPA):2;EMB-314 (A-29) (Recce):0:4||Bell 212/412:7;AW139:6;UH-1H:5;AW109:1
+PAPUA NEW GUINEA|0,0,0,4,0,0|0,0,0,0,0,0|0,0,0,0,0,0|Papua New Guinea Defence Force:4||||
+PARAGUAY|5,1,0,13,18,14|1,0,0,0,0,0|0,0,0,0,0,0|Paraguayan Air Force:50;Paraguayan Navy:1|EMB-314 (A-29):5:1|DA62 (Recce):1||UH-1H:16;H125M/AS350:2
+PERU|37,12,2,41,96,67|10,2,0,2,0,9|0,0,0,0,0,0|Peruvian Air Force:160;Peruvian Army:55;Peruvian Navy:40|A-37:20;Mirage 2000P:9;MiG-29:6;Su-25:2;F-16C:0:10|Merlin IV/Metro (Recce):3;King Air 200/360 (MPA):3:2;Learjet 36 (Recce):2;Fokker 60 (MPA):2;Turbo Commander (Recce):1;Fokker 50 (Recce):1|KC-130H:2|Mi-8/17/171:42;Mi-24/25:16;Mi-17/171:9;Bell 212/412:8
+PHILIPPINES|17,12,0,25,147,20|18,0,0,9,0,0|16,0,0,0,6,4|Philippine Air Force:200;Philippine Army:6;Philippine Navy Aviation:15|FA-50PH:11:12;EMB-314 (A-29):6:6;F-16C:0::16|King Air 90 (MPA):5;Cessna 208 (Recce):4;ATR 72 (MPA):2;C295 (MPA):1||S-70i:48;MD500:24;UH-1D/H:23;AW109:11
+POLAND|80,11,0,51,222,102|37,0,0,0,114,0|15,0,0,0,0,0|Polish Air Force:271;Polish Land Forces:166;Polish Naval Air Arm:29|F-16C:35;MiG-29:21;F-35A:12:1:15;FA-50GF/PL:12:36|An-28/M28 (MPA):9;Saab 340 (AEW):2||Mi-2:63;W-3:61;Mi-8/17:35;Mi-24:29
+PORTUGAL|20,10,0,16,30,19|0,0,0,2,0,7|0,0,0,6,0,0|Portuguese Air Force:91;Portuguese Navy:4|F-16A:20|C295 (MPA):5;P-3C (MPA):5||AW101:12;AW119:7;S-70/UH-60A:7;Lynx 95:4
+QATAR|112,0,0,12,86,64|0,0,0,0,0,0|64,0,0,0,24,0|Qatar Emiri Air Force:112;Ta n k e r:162|F-15QA:46::24;Rafale DQ/EQ:36::36;Eurofighter Typhoon:24;Alpha Jet:6;767 (KC-46A):0::4|||NH90 (NFH/TTH):28;AH-64E:24::24;AW139:19;SA342:13
+ROMANIA|31,2,0,13,60,62|0,0,0,0,2,0|32,0,0,0,60,0|Romanian Air Force:165;Romanian Navy:3|F-16A:31;F-35A:0::32|An-30 (Recce):2||SA330:59;SA316:1;AH-1Z:0::24;H215M/AS332:0::15
+RUSSIA|1509,135,18,465,1540,519|44,0,10,2,126,18|40,0,21,110,125,36|Russian Air Force:3810;Russian Naval Aviation:376|Su-27/30/35:418;MiG-29/35:219;Su-24:203;Su-34:172;Su-25:131;MiG-31:128;Su-27/30:64:6;Tu-22M:50;Su-57:48:28;Tu-95:43;MiG-29:18;Tu-160:15:10:40|Tu-142 (MPA):32;Il-20/22 (Recce):27;Il-38 (MPA):21;An-30 (Recce):16;Il-76 (A-50/100) (AEW):7;Be-12 (SAR):7;An-12 (EW):4;Il-80 (Recce):3;An-12 (SAR):3;Ka-31 (AEW):3;Tu-214 (EW):2;Tu-214 (Recce):2;Be-200 (SAR):2;Il-22 (EW):2;An-26 (Recce):1;An-140 (Recce):1;Il-76 (Recce):1;Tu-134 (Recce):1|Il-78:18:10:21|Mi-8/17/171:780:10;Mi-24/35:324;Ka-52:138:16:25;Ka-27:97
+RWANDA|0,0,0,4,18,0|0,0,0,0,0,0|0,0,0,0,0,0|Rwandan Air Force:22||||Mi-17:13;Mi-24:5
+SAUDI ARABIA|363,16,22,48,320,149|0,8,4,0,157,0|48,0,0,0,88,0|Royal Saudi Air Force:652;Royal Saudi Land Forces:115;Royal Saudi Navy:56;Saudi Arabian National Guard:95|F-15C/S/SA:210;Tornado IDS:81;Eurofighter Typhoon:72;F-35A:0::48|King Air 350 (Recce):8:4;707 (E-3A) (AEW):5;Saab 2000 (AEW):2;707 (RE-3A) (Recce):1;C-27J (MPA):0:4|707 (KE-3A):7;KC-130H:7;A330 MRTT:6:4;KC-130J:2|AH-64A/D/E:47;S-70/i/UH-60L/M:45:7:48;Bell 212/412:36;H215M/AS332/532:36:2
+SENEGAL|0,1,0,5,11,22|0,0,0,0,0,0|0,3,0,0,0,0|Senegal Air Force:39||CN235 (MPA):1::1;NC212 (MPA):0::2||Mi-24/35:5;Mi-17:4;Bell 206:1;SA319:1
+SERBIA|25,0,0,3,57,33|12,0,0,0,8,0|0,0,0,0,0,0|Serbian Air Force:118|J-22:14;MiG-29:11;Rafale:0:12|||SA341/342:25;H145M:15;Mi-8/17:10;Mi-35:7:8
+SEYCHELLES|0,3,0,0,0,0|0,0,0,0,0,0|0,0,0,0,0,0|Seychelles Air Force:3||Dornier 228 (SAR):2;DHC-6 (MPA):1||
+SIERRA LEONE|0,0,0,0,1,0|0,0,0,0,0,0|0,0,0,0,0,0|Republic of Sierra Leone Armed Forces:1||||Mi-17:1
+SINGAPORE|100,20,0,9,70,35|20,3,0,0,0,0|0,4,0,0,0,0|Republic of Singapore Air Force:109;Ta n k e r:125|F-16C/D:60;F-15SG:40;F-35A/B:0:20|A330 MRTT:6;Fokker 50 (MPA):5;KC-130B/H:5;G550 (AEW):4;737 (P-8A) (MPA):0::4;G550 (MPA):0:3||CH-47SD/F:26;AH-64D:20;H225M:16;S-70:8
+SLOVAKIA|12,1,0,7,22,11|0,0,0,0,0,0|0,0,0,3,0,0|Slovak Air Force:53|F-16C:12|L-410 (Recce):1||Mi-17:13;S-70/UH-60M:9
+SLOVENIA|0,0,0,5,12,23|0,0,0,0,6,0|0,0,0,0,0,0|Slovenian Armed Forces:40||||Bell 412:8;H215M/AS532:4;AW139M:0:6
+SOMALIA|0,0,0,0,6,0|0,0,0,0,0,0|0,0,0,0,0,0|Somali Air Force:6||||Bell 205:4;Bell 412:2
+SOUTH AFRICA|2,1,0,14,87,80|0,0,0,0,0,0|0,0,0,0,0,0|South African Air Force:184|Gripen C:2|Cessna 208 (Recce):1||Oryx:43;AW109:24;Rooivalk:10;BK117:6
+SOUTH KOREA|318,35,4,40,772,327|40,6,0,3,39,12|100,0,0,0,242,0|Republic of Korea Air Force:688;Republic of Korea Army:700;Republic of Korea Marine Corps:29;Republic of Korea Navy:79|F-16C:118;FA-50:60;F-15K:59;F-5E:43;F-35A:38::20;KF-21:0:40:80|P-3C/CK (MPA):15;Hawker 800 (Recce):8;737 (P-8A) (MPA):6;737 (E-7A) (AEW):4;Falcon 2000 (EW):2;Global 6500 (AEW):0:4;Global 6500 (EW):0:2|A330 MRTT:4|MD500:242;Surion KUH-1:150;S-70/UH-60L/P:113;AH-1J/S:74
+SOUTH SUDAN|0,0,0,5,16,0|0,0,0,0,0,0|0,0,0,0,0,0|South Sudan Air Force and Air Defense:21||||Mi-8/17:8;Mi-24:6;AW109:2
+SPAIN|147,9,3,49,126,116|45,15,0,31,111,43|0,0,0,0,0,0|Spanish Air Force:310;Spanish Army:95;Spanish Naval Aviation:45|EF-18M/F/A-18A:68;Eurofighter:67:45;EAV-8B+:12|C295/CN235 (MPA/MSA):9:15|A330 MRTT:3|H215M/AS332/532:28;NH90 (TTH):23:36;S-70/SH-60B/F/MH-60R:19:8;Tiger:18
+SRI LANKA|7,3,0,15,45,7|0,0,0,0,0,0|0,0,0,0,0,0|Sri Lankan Air Force:77|F-7:6;Kfir:1|King Air 350/1300 (MPA):2;Dornier 228 (MPA):1||Mi-8/17/171:22;Bell 206/TH-57C:13;Bell 212/412:10
+SUDAN|61,0,0,11,65,33|0,0,0,0,0,0|0,0,0,0,0,0|Sudan Air Force:170|A-5:20;F-7:12;MiG-29:10;Su-25:9;Su-24:7;MiG-23:3|||Mi-24/35:35;Mi-8/17/171:25;Bell 212:3;Bell 205:2
+SURINAME|0,0,0,0,3,0|0,0,0,0,0,0|0,0,0,0,0,0|Suriname Air Force:3||||SA316:3
+SWEDEN|80,3,1,6,53,36|51,3,0,4,12,0|10,1,0,0,0,0|Swedish Air Force:126;Swedish Armed Forces Helicopter Wing:53|Gripen C:71;Gripen E:9:51:10|Gulfstream IV (ELINT):2;Saab 340 (Recce):1;Global 6000 (AEW):0:3:1|KC-130H:1|AW109:20;NH90 (TTH):18;S-70/UH-60M:15:12
+SWITZERLAND|40,3,0,16,40,43|30,0,0,0,0,0|0,0,0,0,0,0|Swiss Air Force:142|F/A-18C:25;F-5E:15;F-35A:0:30|DA42 (Recce):1;DHC-6 (Recce):1;King Air 350 (Recce):1||H215M/AS332/532:24;H135M/EC635:16
+TAIWAN|258,18,0,19,210,235|54,0,0,0,0,9|0,6,0,0,0,0|Republic of China Air Force:516;Republic of China Army:200;Republic of China Navy:24|F-16C:111:54;F-CK-1C:103;Mirage 2000-5EI:44|P-3C (MPA):12;E-2K/D (AEW):5::6;C-130H (EW):1||AH-1W:62;S-70/UH-60M:47;OH-58:37;AH-64E:29
+TAJIKISTAN|0,0,0,1,20,4|0,0,0,0,0,0|0,0,0,0,0,0|Tajikstan Air Force:25||||Mi-8:14;Mi-24:6
+TANZANIA|11,0,0,4,13,6|0,0,0,2,0,0|0,0,0,0,0,0|Tanzanian Peoples Defence Force:34|F-7:11|||H125M/AS350:5;H215M/AS532:4;Bell 412:2;H225M:2
+THAILAND|94,24,0,49,186,134|3,5,0,3,13,1|7,0,0,0,0,1|Royal Thai Air Force:111;Ta n k e r:136;Royal Thai Army:204;Royal Thai Navy:36|F-16A:34;F-5E:31;Alpha Jet:15;AT-6:7;Gripen C/E:7:3:7|DA42 (Recce):14;Dornier 228 (MPA):7;Saab 340 (AEW):2;P180 (Recce):1;A330 MRTT+:0:1;C295/CN235 (MPA):0:4||Bell 212:50;Bell 206:20;S-70/UH-60L/M:15:3;H225/M:12:2
+TOGO|0,0,0,2,12,7|0,0,0,0,0,0|0,0,0,0,0,0|Togolese Air Force:21||||Mi-8:4;SA342:4;Mi-35:2;W-3:2
+TRINIDAD & TOBAGO|0,2,0,0,0,0|0,0,0,0,0,0|0,0,0,0,0,0|Trinidad & Tobago Air Guard:2||Merlin IV/Metro (MPA):2||
+TUNISIA|10,4,0,13,72,28|0,0,0,0,12,0|4,0,0,0,0,4|Tunisian Air Force:127|F-5E:10;AT-6C:0::4|Cessna 208 (Recce):4||Bell 205:21;OH-58:18;S-70/UH-60M:8;SE313:8
+TURKEY|200,33,7,80,482,314|40,0,0,12,78,71|40,0,0,0,31,0|Turkish Air Force:650;Turkish Army:417;Turkish Navy:49|F-16C:152::40;F-4E:48;Eurofighter Typhoon:0:20;Kaan:0:20|CN235 (MPA):9;King Air 200/350 (Recce):8;ATR 72 (MPA):6;737 (AEW):4;Global 6000 (EW):4;CN235 (Recce):2|KC-135R:7|UH-1H:142;Bell 205:68;S/T-70:67:45;T129:58:1:31
+TURKMENISTAN|49,0,0,5,26,11|0,0,0,0,8,0|0,0,0,0,0,0|Turkmenistan Air Force:91|MiG-29:22;Su-25:18;EMB-314 (A-29):5;M-346FA:4|||Mi-8:15;Mi-24:10;AW109:1;AW139:0:8
+UGANDA|6,1,0,5,31,12|0,3,0,0,2,0|0,0,0,0,0,0|Uganda People's Defence Forces:55|Su-30:6|DA62 (Recce):1:3||Mi-17:11;Mi-24:6;Bell 206:5;UH-1H:5
+UKRAINE|128,5,0,24,127,75|32,0,0,3,0,0|0,0,0,0,0,0|Ukrainian Air Force:231;Ukraine Army Aviation:114;Ukrainian Navy:14|MiG-29:45;F-16A:35;Su-27:19;Su-24:14;Su-25:14;Mirage 2000-5:1;Gripen C/D:0:16;Gripen E:0:16|An-30 (Recce):3;Saab 340 (AEW):2||Mi-8:76;Mi-24:39;Ka-27:4;Mi-14:4
+UNITED ARAB EMIRATES|138,27,5,35,217,146|92,0,0,10,9,0|50,0,0,0,23,40|United Arab Emirates Air Force:348;United Arab Emirates Joint Air Command:220|F-16E:55;Mirage 2000-9/EAD/RAD:44;Archangel:24;AT-802:15;B-250:0:12;F-35A:0::50;Rafale:0:80|Cessna 208 (Recce):13;Global 6000 (AEW):5;DHC-6 (Recce):3;Challenger 650 (MPA):2;Dash 8 (MPA):2;Global 6000 (Recce):2|A330 MRTT:5|S-70/UH-60L/M:80;Bell 407:31;AH-64D/E:30:9:20;CH-47F:20
+UNITED KINGDOM|151,25,9,30,212,200|0,3,0,0,37,0|90,0,0,0,0,0|Royal Air Force:453;Army Air Corps:82;Royal Navy:92|Eurofighter Typhoon:104;F-35A/B:47::90|AW101 Merlin HM2 (AEW):11;737 (P-8A) (MPA):9;RC-135W (ELINT):3;King Air 350 (Recce):2;737 (E-7A) (AEW):0:3|A330 MRTT:9|CH-47/MH-47G:50:14;AH-64E:47;AW101 Merlin HC4/4A/HM2:42;AW159 AH1/HMA2:35
+UNITED STATES|2715,575,626,866,5388,2467|180,36,65,40,259,66|1915,30,91,0,306,484|United States Air Force:4672;United States Army:4171;United States Marine Corps:1290;United States Navy:2504|F-16C:674;F/A-18E/F:480:27;F-35A:398:7:1209;F-15C/E/EX:293:106;F-22:177;F-35B/C:164:7:241;A-10C:135;F/A-18A/C/D:135;F-35C:78:8:150;B-52H:71;B-1B:42;AC-130J:28;B-2:19;OA-1K (AT-802U):18:25:30;AC-130W:3;B-21:0::100;F-47:0::185|EA-18G (EW):151;737 (P-8A) (MPA):125:10;E-2C/D (AEW):89:11:3;HC-130J (SAR):39;King Air 200/350 (MC/RC-12) (Recce):34;U-2S (Recce):25;PC-12 (U-28) (Recce):23;RC-135S/U/V/W (ELINT):22;707 (E-3B/C/G) (AEW):16;707 (E-6B) (Comms):16;Dash 8 (Recce):8;G550 (EC-37B) (SIGINT):5:5;747 (E-4B) (Comms):4;King Air 350 (MC-12W) (Recce):4;Merlin IV/Metro (C-26D) (Recce):3;P-3C (MPA):3;757 (C-32B) (Recce):2;Challenger 650 (Artemis) (Recce):2;Global 6500 (Athena R) (Recce):2;CN235 (Recce):1;Global 6000 (Ares) (EW):1;737 (E-7A) (AEW):0:2:24;Global 6500 (Athena S) (SIGINT):0:2;Global 6500 (Hades) (ELINT):0:3:3;E-130J (Comms):0:3|KC-135R/T:369;767 (KC-46A):111:61:91;KC-130J:80:4;MC-130J:64;KC-130T:2|S-70/EH/HH/MH/UH-60:2195:105:87;AH-64D/E:711:4;CH-47D/F/MH-47G:514:18:26;S-70/MH-60R/S:444
+URUGUAY|2,5,2,6,12,12|4,0,0,0,0,0|0,0,0,0,0,0|Uruguayan Air Force:35;Uruguayan Naval Aviation:4|EMB-314 (A-29):2:4|C212 (MPA):4;King Air 200 (MPA):1|KC-130H:2|Bell 212:5;UH-1H:3;AS365:2;Bell 412:2
+UZBEKISTAN|29,0,0,7,101,8|18,0,0,1,4,0|0,0,0,0,0,0|Uzbekistan Air Force:145|Su-25:13;MiG-29:10;J-10C:6:18|||Mi-8:39;Mi-24/35:34:4;H215M/AS532:16;H125M/AS350/550:12
+VENEZUELA|30,3,1,47,68,73|0,0,0,0,0,4|0,0,0,0,0,0|Venezuelan Military Aviation:143;Venezuelan Army Aviation:52;Venezuelan Naval Aviation:27|Su-30:21;F-5A:6;F-16A:3|C212 (MPA):2;Merlin IV/Metro (Recce):1|707:1|Mi-17:28;H215M/AS332/532:10;Mi-35:10;Bell 412:9
+VIETNAM|60,0,0,12,100,56|0,0,0,0,0,0|0,0,0,0,0,0|Vietnamese People's Air Force:213;Vietnamese Navy:15|Su-27/30:41;Su-22:19|||Mi-8/17:89;Ka-28:8;Ka-32:2;H225M:1
+ZAMBIA|0,0,0,13,30,34|0,0,0,0,0,0|0,0,0,0,0,0|Zambian Air Force:77||||Bell 205:12;Z-9:7;Bell 212/412:6;Mi-171:5
+ZIMBABWE|18,0,0,13,28,20|0,0,0,0,0,12|0,0,0,0,0,0|Air Force of Zimbabwe:79|F-7:9;SF-260:9|||SA316:13;Bell 412:8;Mi-24/35:6;Mi-172:1

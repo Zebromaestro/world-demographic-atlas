@@ -88,7 +88,7 @@
       if (O.refLine != null && O.refLabel) svg.append('text').attr('class', 'zl').attr('x', W - m.r - 4).attr('y', y(O.refLine) - 5).attr('text-anchor', 'end').text(O.refLabel);
       (O.refLines || []).forEach(r => {
         svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(r.v)).attr('y2', y(r.v)).attr('stroke', r.color || 'var(--muted)').attr('stroke-dasharray', '4 4').attr('opacity', .8);
-        if (r.label) svg.append('text').attr('class', 'zl').attr('x', m.l + 6).attr('y', y(r.v) - 5).text(r.label);
+        if (r.label) svg.append('text').attr('class', 'zl').attr('x', r.end ? W - m.r - 4 : m.l + 6).attr('text-anchor', r.end ? 'end' : null).attr('y', y(r.v) - 5).text(r.label);
       });
       (O.shade || []).forEach(z => {
         const xa = x(Math.max(z.x0, x0)), xb = x(Math.min(z.x1, x1)); if (!(xb > xa)) return;
@@ -381,7 +381,7 @@
   A.barsHTML = function (rows, opts) {
     opts = opts || {};
     const max = opts.max || d3.max(rows, r => Math.abs(r.v)) || 1;
-    return `<div class="bars${opts.two ? ' two' : ''}">${rows.map(r => `<div class="br${r.iso && opts.link !== false ? ' link' : ''}"${r.iso ? ` data-iso="${A.esc(r.iso)}"` : ''}><span class="n" title="${A.esc(r.name)}">${A.esc(r.name)}</span><span class="t"><b class="${r.v < 0 ? 'neg' : ''}" style="width:${Math.max(1, Math.abs(r.v) / max * 100).toFixed(1)}%${r.color ? ';background:' + r.color : ''}"></b></span><span class="v">${A.esc(opts.fmt ? opts.fmt(r.v, r) : r.v)}</span></div>`).join('')}</div>`;
+    return `<div class="bars${opts.two ? ' two' : ''}"${opts.vw ? ` style="--vw:${opts.vw}"` : ''}>${rows.map(r => `<div class="br${r.iso && opts.link !== false ? ' link' : ''}"${r.iso ? ` data-iso="${A.esc(r.iso)}"` : ''}><span class="n" title="${A.esc(r.name)}">${A.esc(r.name)}</span><span class="t"><b class="${r.v < 0 ? 'neg' : ''}" style="width:${Math.max(1, Math.abs(r.v) / max * 100).toFixed(1)}%${r.color ? ';background:' + r.color : ''}"></b></span><span class="v">${A.esc(opts.fmt ? opts.fmt(r.v, r) : r.v)}</span></div>`).join('')}</div>`;
   };
   A.bindIsoLinks = function (root) {
     root.querySelectorAll('[data-iso]').forEach(e => { if (e.dataset.bound) return; e.dataset.bound = 1; e.addEventListener('click', () => { location.hash = 'country-' + e.dataset.iso.toLowerCase(); }); });

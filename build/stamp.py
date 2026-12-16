@@ -19,7 +19,7 @@ def short_hash(data):
 
 
 # the data version changes whenever an explorer's data are rebuilt (each meta.json records its build)
-data_v = short_hash(b''.join(short_hash(p.read_bytes()).encode() for p in (DOCS / 'data/meta.json', DOCS / 'data/econ/meta.json') if p.exists()))
+data_v = short_hash(b''.join(short_hash(p.read_bytes()).encode() for p in (DOCS / 'data/meta.json', DOCS / 'data/econ/meta.json', DOCS / 'data/mil/meta.json') if p.exists()))
 
 ASSET = re.compile(r'(src|href)="([^"?#]+\.(?:js|css))(?:\?v=[0-9a-f]*)?"')
 HTML = re.compile(r'<html((?:\s+(?!data-v=)[\w-]+="[^"]*")*)(?:\s+data-v="[0-9a-f]*")?>')
