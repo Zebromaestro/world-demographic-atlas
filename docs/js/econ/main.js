@@ -20,7 +20,7 @@
       window.addEventListener('hashchange', route);
       route();
     } catch (e) {
-      document.getElementById('loading').innerHTML = '<p>The explorer could not load its data. Please reload the page.</p>';
+      document.getElementById('loading').innerHTML = '<p>The explorer could not load its data. Please reload the page; if that does not help, hold Shift while you reload.</p>';
       console.error(e);
     }
   }

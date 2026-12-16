@@ -50,6 +50,8 @@ python3 -m http.server 8000
 
 The page fetches its JSON files, so it needs to be served over HTTP; opening `index.html` directly from disk will not load the data.
 
+After changing any file in `docs/js`, `docs/css` or `docs/data`, run `python3 build/stamp.py` before committing. It adds a content version to every script and stylesheet link (`core.js?v=1a2b3c4d`) and a data version to each page, so visitors never mix a new page with old cached files right after a deploy.
+
 ## Host it for free
 
 `docs/` is the complete static site (about 40 MB, loaded lazily: the first view of an explorer downloads about 1.3 MB before compression). This repository serves it with GitHub Pages (Settings → Pages → Deploy from a branch → `main`, folder `/docs`). Any other static host works too, such as Cloudflare Pages or Netlify (publish directory `docs`, no build command).

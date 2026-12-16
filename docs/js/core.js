@@ -27,7 +27,8 @@ window.A = (function () {
 
   /* ---------- fetch with progress ---------- */
   A.fetchJSON = async function (url, onBytes) {
-    const r = await fetch(/^(https?:)?\//.test(url) ? url : A.ROOT + url);
+    // relative URLs are data files: resolve them from the site root and add the data version (see build/stamp.py)
+    const r = await fetch(/^(https?:)?\//.test(url) ? url : A.ROOT + url + (CFG.v ? (url.includes('?') ? '&' : '?') + 'v=' + CFG.v : ''));
     if (!r.ok) throw new Error(url + ' ' + r.status);
     if (!onBytes || !r.body || !r.body.getReader) return r.json();
     const rd = r.body.getReader(); const chunks = []; let n = 0;
