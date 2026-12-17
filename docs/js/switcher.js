@@ -7,7 +7,9 @@
     { id: 'Economics', path: 'economics/', color: 'var(--c6)', text: 'Every economy, from state-run to market-led, and where each is heading to 2031.',
       icon: '<path d="M6 21l5-6 4 3 7-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' },
     { id: 'Military & Security', path: 'military/', color: 'var(--c7)', text: 'Budgets, forces, fleets, nuclear weapons, arms industry, intelligence and conflict.',
-      icon: '<path d="M14 5l7.5 2.8v5.6c0 4.7-3.3 7.6-7.5 9.1-4.2-1.5-7.5-4.4-7.5-9.1V7.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>' }
+      icon: '<path d="M14 5l7.5 2.8v5.6c0 4.7-3.3 7.6-7.5 9.1-4.2-1.5-7.5-4.4-7.5-9.1V7.8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>' },
+    { id: 'Personal projects', path: 'projects/', color: 'var(--c8)', text: 'Side projects to learn and practise. First up: a 30-day Japanese course.',
+      icon: '<rect x="5" y="7" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="14" cy="14" r="3.4" fill="currentColor"/>' }
   ];
   const root = document.documentElement.dataset.root || '';
   const here = document.documentElement.dataset.explorer || '';

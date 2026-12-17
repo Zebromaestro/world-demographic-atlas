@@ -486,3 +486,9 @@ a.pchip:hover{border-color:var(--muted);color:var(--ink)}
 .rolechip{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;margin-right:4px;background:var(--soft);color:var(--muted)}
 .note{font-size:14px;padding:10px 14px;border-left:3px solid var(--c7);background:var(--soft);border-radius:0 8px 8px 0;margin:10px 0}
 .hero .card .wt small{color:var(--muted)}
+
+/* personal projects tiles */
+.tile .jpprev{margin-top:auto;padding:14px 16px;border-radius:12px;background:var(--soft);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.jpprev .ro{font-weight:700;font-size:19px;color:light-dark(#0a5a78,#7cc9e8)}
+.jpprev [lang=ja]{font:400 18px "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:var(--ink)}
+.jpprev .en{color:var(--muted);font-size:14px}
